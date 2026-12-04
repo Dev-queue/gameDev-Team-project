@@ -1,6 +1,6 @@
 # gameDev-Team-project
 
-## About
+## About 
 
 **distorted** is a university 2D game made by a team of six students. Each team member owns exactly one of the six levels, keeping level work separate and reducing merge conflicts.
 
