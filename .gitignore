@@ -143,3 +143,13 @@ crashlytics-build.properties
 .DS_Store
 Thumbs.db
 .env
+
+
+# Ignore generated folders in nested Unity projects
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Bb]uild/
+**/[Bb]uilds/
+**/[Ll]ogs/
+**/[Uu]ser[Ss]ettings/
