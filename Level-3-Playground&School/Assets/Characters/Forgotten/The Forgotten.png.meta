@@ -1,0 +1,915 @@
+fileFormatVersion: 2
+guid: c4a3b1ea4916f55418f6a5e0a121d8f0
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: The Forgotten_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1121.6666
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f53484fa2f2def44920261a476e8bc0
+      internalID: -132618339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_1
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 1121.6666
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da868fd710a8b2e439938b9f069ee82d
+      internalID: 294428191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_2
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 1121.6666
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a9950fcaab5aef4083951a295e2dfeb
+      internalID: -262983124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_3
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 1121.6666
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58771f654e2ac624c9871eb675ff3e87
+      internalID: 1815195790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_4
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 1121.6666
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cea1beb1ea8deca4e884f0a3207fc3c5
+      internalID: 575815510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_5
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 1121.6666
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5aa366246f1afa4b89f98686ded845f
+      internalID: -1554519332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 897.6667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa319acd8dd026242b7dc0b1d09f7d7e
+      internalID: 177392484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_7
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 897.6667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6eecc0f368ea0544b937b0a3867b319
+      internalID: -266862755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_8
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 897.6667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c68fabc31b270264d8f3afde42758473
+      internalID: 351713072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_9
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 897.6667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d23e99cca6960174bac72e7f367f9142
+      internalID: 1748050719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_10
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 897.6667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34fe2d7eff05b394b930002a63b9262e
+      internalID: -1495286799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_11
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 897.6667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ef70566d9a1bf14ea9e27a6ef0a80b7
+      internalID: 1046979250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 673.6667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfb2fe6787c679b458bea055090cc65f
+      internalID: -1863065962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_13
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 673.6667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c87f87b092329964ba748237e354262e
+      internalID: 411096556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_14
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 673.6667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecde222409445874093b11a3c5585f80
+      internalID: 427750010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_15
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 673.6667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4866a9d0f5ecfde4595b30f115bd4fe9
+      internalID: 2076950499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_16
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 673.6667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8328828c1a3f0a449b5efd690283fdc
+      internalID: 550336360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_17
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 673.6667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0784217fadbfad47b9cff1a3992f394
+      internalID: -644005965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 449.6667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8125c6d0772101469904ca7c2c73543
+      internalID: -1229226483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_19
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 449.6667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b37eac6bf3e4164c8a1887c8e399dea
+      internalID: 997817962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_20
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 449.6667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f287d56e78cf694bbb169df54e4afd4
+      internalID: 234402153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_21
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 449.6667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07691d7c3ef081b4d9c61cd3b690209b
+      internalID: -1857818551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_22
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 449.6667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd8d008df0f1d4f48948a665af84c327
+      internalID: -836863534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_23
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 449.6667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47c5a943b7d176d44ae7e4d1f5f84500
+      internalID: -1345182700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 225.66667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5705377d62a33484c8f474c81da11cd7
+      internalID: -238565526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_25
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 225.66667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc45c8c43d8b1a545b94672d980ead4c
+      internalID: -1471389065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_26
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 225.66667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b24902defd78d4c4480ed4078acca3d3
+      internalID: 446033420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_27
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 225.66667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc0488a767f17334fbc2fd6fdd809490
+      internalID: -655061084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_28
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 225.66667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43b769f970b3d52468eb6134b5627c42
+      internalID: 730778774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_29
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 225.66667
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d8d597f53350244fb982ca397154e01
+      internalID: -215221766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1.6666718
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecd5009bbf578a542abc14b0d4839dc4
+      internalID: -9699006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_31
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 1.6666718
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82aacdf749bb82743bb8d14e443e9ccd
+      internalID: 1047073047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_32
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 1.6666718
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 721b5410a8a41514ab17d1c84236177d
+      internalID: -1738358529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_33
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 1.6666718
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c42408c63b511364691acf6bdb342549
+      internalID: -1666422772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_34
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 1.6666718
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d3e37413d35d2d48be5fbd135f4c0b2
+      internalID: 1368012655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Forgotten_35
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 1.6666718
+        width: 194.83333
+        height: 224.33333
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3315a8c2b967e524dbbcb4cac096b741
+      internalID: 1543221409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      The Forgotten_13: 411096556
+      The Forgotten_4: 575815510
+      The Forgotten_23: -1345182700
+      The Forgotten_25: -1471389065
+      The Forgotten_30: -9699006
+      The Forgotten_1: 294428191
+      The Forgotten_14: 427750010
+      The Forgotten_5: -1554519332
+      The Forgotten_10: -1495286799
+      The Forgotten_7: -266862755
+      The Forgotten_26: 446033420
+      The Forgotten_27: -655061084
+      The Forgotten_31: 1047073047
+      The Forgotten_35: 1543221409
+      The Forgotten_33: -1666422772
+      The Forgotten_2: -262983124
+      The Forgotten_15: 2076950499
+      The Forgotten_19: 997817962
+      The Forgotten_28: 730778774
+      The Forgotten_3: 1815195790
+      The Forgotten_12: -1863065962
+      The Forgotten_17: -644005965
+      The Forgotten_11: 1046979250
+      The Forgotten_8: 351713072
+      The Forgotten_9: 1748050719
+      The Forgotten_18: -1229226483
+      The Forgotten_20: 234402153
+      The Forgotten_22: -836863534
+      The Forgotten_24: -238565526
+      The Forgotten_32: -1738358529
+      The Forgotten_34: 1368012655
+      The Forgotten_0: -132618339
+      The Forgotten_16: 550336360
+      The Forgotten_21: -1857818551
+      The Forgotten_6: 177392484
+      The Forgotten_29: -215221766
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
