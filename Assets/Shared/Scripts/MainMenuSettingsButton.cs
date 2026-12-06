@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Distorted.SystemUI
 {
@@ -7,6 +8,7 @@ namespace Distorted.SystemUI
     {
         [SerializeField] private GameplayHudPanels settings;
         [SerializeField] private bool opensSettings;
+        [SerializeField] private string sceneToOpen;
         private SpriteRenderer sprite;
         private GameplayUiAudio menuAudio;
         private Camera menuCamera;
@@ -39,6 +41,8 @@ namespace Distorted.SystemUI
                         menuAudio.PlayClick();
                     if (opensSettings)
                         settings.ToggleSettings();
+                    else if (!string.IsNullOrEmpty(sceneToOpen))
+                        SceneManager.LoadScene(sceneToOpen);
                 }
                 pressed = false;
             }
