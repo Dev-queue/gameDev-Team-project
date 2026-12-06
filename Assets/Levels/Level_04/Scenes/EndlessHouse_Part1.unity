@@ -260,6 +260,11 @@ Rigidbody2D:
   m_CorrespondingSourceObject: {fileID: 473020675194008739, guid: 03b28e731e003904eb6ee6f9ed5aa1f3, type: 3}
   m_PrefabInstance: {fileID: 473020675380843658}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &325555259 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7901772296612262077, guid: bf3f92c38f465994a83dc484d1143da9, type: 3}
+  m_PrefabInstance: {fileID: 8565174167378720474}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &472622501
 GameObject:
   m_ObjectHideFlags: 0
@@ -478,12 +483,29 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3875041657383735386, guid: bf3f92c38f465994a83dc484d1143da9, type: 3}
   m_PrefabInstance: {fileID: 8565174167378720474}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 325555259}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e052d433d77f1ba4ca903d1857ed6eb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1228972793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 325555259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b560fb0acf28cef49ba4b1de80a25a37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  exitDoor: {fileID: 1228972790}
+  health: {fileID: 0}
+  inventory: {fileID: 1236544403}
+  arrivalInventory: {fileID: 0}
+  scenePath: Assets/Levels/Level_04/Scenes/EndlessHouse_MirrorHall.unity
 --- !u!1 &1236544401
 GameObject:
   m_ObjectHideFlags: 0
@@ -735,6 +757,7 @@ MonoBehaviour:
   walkSpeed: 5.5
   pushSpeed: 2.4
   jumpSpeed: 7
+  playerSize: 1.25
 --- !u!114 &1562135782
 MonoBehaviour:
   m_ObjectHideFlags: 0

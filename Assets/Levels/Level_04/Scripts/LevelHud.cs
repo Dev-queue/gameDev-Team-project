@@ -18,6 +18,7 @@ namespace Levels.Level4
         [SerializeField] private Button help;
         [SerializeField] private Font hudFont;
         private TMP_FontAsset sdfFont;
+        private bool ownsSdfFont;
         private TMP_Text objectiveText, promptText, cooldownText, hintText;
         private int hintStep;
         private float hintUntil;
@@ -25,6 +26,7 @@ namespace Levels.Level4
 
         private void Awake()
         {
+            if (!enabled) return;
             var scaler = GetComponent<CanvasScaler>();
             var overlay = GetComponent<Canvas>();
             if (overlay)
@@ -47,8 +49,12 @@ namespace Levels.Level4
                 rect.localScale = Vector3.one;
             }
 
-            Font font = hudFont ? hudFont : Resources.GetBuiltinResource<Font>("Arial.ttf");
-            if (font) sdfFont = TMP_FontAsset.CreateFontAsset(font);
+            if (hudFont)
+            {
+                sdfFont = TMP_FontAsset.CreateFontAsset(hudFont);
+                ownsSdfFont = sdfFont;
+            }
+            if (!sdfFont) sdfFont = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
             foreach (var legacy in GetComponentsInChildren<Text>(true))
             {
                 var go = new GameObject(legacy.name + " SDF", typeof(RectTransform));
@@ -80,7 +86,7 @@ namespace Levels.Level4
 
         private void OnDestroy()
         {
-            if (!sdfFont) return;
+            if (!ownsSdfFont || !sdfFont) return;
             foreach (var atlas in sdfFont.atlasTextures)
                 if (atlas) Destroy(atlas);
             if (sdfFont.material) Destroy(sdfFont.material);
