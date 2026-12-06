@@ -5,10 +5,10 @@ namespace Levels.Level4
 {
     public sealed class DoorSlot : LevelInteractable
     {
-        [SerializeField] private Inventory inventory;
-        [SerializeField] private LevelItem fragment;
-        [SerializeField] private GameObject placedVisual;
-        [SerializeField] private string prompt;
+        public Inventory inventory;
+        public LevelItem fragment;
+        public GameObject placedVisual;
+        public string prompt;
 
         public bool IsFilled { get; private set; }
         public event Action Filled;

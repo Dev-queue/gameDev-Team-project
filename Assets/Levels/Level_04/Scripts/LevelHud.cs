@@ -6,17 +6,18 @@ namespace Levels.Level4
 {
     public sealed class LevelHud : MonoBehaviour
     {
-        [SerializeField] private LevelStateManager level;
-        [SerializeField] private MiraInteractor interactor;
-        [SerializeField] private Inventory inventory;
-        [SerializeField] private PocketWatch watch;
-        [SerializeField] private Text objective, prompt, watchLabel, hint;
-        [SerializeField] private Image watchIcon, firstFragment, secondFragment, mirror, fragmentPrompt;
-        [SerializeField] private Sprite watchReady, watchCooling, watchHalfway;
-        [SerializeField] private RectTransform marker, canvas;
-        [SerializeField] private Camera worldCamera;
-        [SerializeField] private Button help;
-        [SerializeField] private Font hudFont;
+        public LevelStateManager level;
+        public MiraInteractor interactor;
+        public Inventory inventory;
+        public PocketWatch watch;
+        public Text objective, prompt, watchLabel, hint;
+        public Image watchIcon, firstFragment, secondFragment, mirror, fragmentPrompt;
+        public Sprite watchReady, watchCooling, watchHalfway;
+        public RectTransform marker, canvas;
+        public Camera worldCamera;
+        public Button help;
+        public bool showHints;
+        public Font hudFont;
         private TMP_FontAsset sdfFont;
         private bool ownsSdfFont;
         private TMP_Text objectiveText, promptText, cooldownText, hintText;
@@ -35,14 +36,18 @@ namespace Levels.Level4
                 overlay.pixelPerfect = true;
             }
             Vector2 reference = new Vector2(1920, 1080);
-            float factor = scaler && scaler.referenceResolution.x > 0 ? reference.x / scaler.referenceResolution.x : 1f;
+            float factor = 1f;
+            if (scaler && scaler.referenceResolution.x > 0)
+                factor = reference.x / scaler.referenceResolution.x;
             if (scaler)
             {
                 scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
                 scaler.referenceResolution = reference;
             }
-            foreach (var rect in GetComponentsInChildren<RectTransform>(true))
+            var uiRects = GetComponentsInChildren<RectTransform>(true);
+            for (int i = 0; i < uiRects.Length; i++)
             {
+                var rect = uiRects[i];
                 if (rect == transform) continue;
                 rect.anchoredPosition = Round(rect.anchoredPosition * factor);
                 rect.sizeDelta = Round(rect.sizeDelta * factor);
@@ -55,8 +60,10 @@ namespace Levels.Level4
                 ownsSdfFont = sdfFont;
             }
             if (!sdfFont) sdfFont = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
-            foreach (var legacy in GetComponentsInChildren<Text>(true))
+            var legacyLabels = GetComponentsInChildren<Text>(true);
+            for (int i = 0; i < legacyLabels.Length; i++)
             {
+                var legacy = legacyLabels[i];
                 var go = new GameObject(legacy.name + " SDF", typeof(RectTransform));
                 go.SetActive(false);
                 var rect = (RectTransform)go.transform;
@@ -69,7 +76,9 @@ namespace Levels.Level4
                 if (sdfFont) text.font = sdfFont;
                 text.text = legacy.text;
                 text.fontSize = Mathf.Round(legacy.fontSize * factor);
-                text.alignment = legacy.alignment == TextAnchor.MiddleLeft ? TextAlignmentOptions.MidlineLeft : TextAlignmentOptions.Center;
+                text.alignment = TextAlignmentOptions.Center;
+                if (legacy.alignment == TextAnchor.MiddleLeft)
+                    text.alignment = TextAlignmentOptions.MidlineLeft;
                 text.color = legacy.color;
                 text.raycastTarget = false;
                 legacy.enabled = false;
@@ -87,8 +96,11 @@ namespace Levels.Level4
         private void OnDestroy()
         {
             if (!ownsSdfFont || !sdfFont) return;
-            foreach (var atlas in sdfFont.atlasTextures)
-                if (atlas) Destroy(atlas);
+            var atlases = sdfFont.atlasTextures;
+            for (int i = 0; i < atlases.Length; i++)
+            {
+                if (atlases[i]) Destroy(atlases[i]);
+            }
             if (sdfFont.material) Destroy(sdfFont.material);
             Destroy(sdfFont);
         }
@@ -98,10 +110,11 @@ namespace Levels.Level4
             if (level) level.Updated += RefreshObjective;
             if (inventory) inventory.Changed += RefreshItems;
             if (interactor) interactor.TargetChanged += RefreshPrompt;
-            if (help) help.onClick.AddListener(RequestHint);
+            if (showHints && help) help.onClick.AddListener(RequestHint);
             RefreshObjective();
             RefreshItems();
-            RefreshPrompt(interactor ? interactor.Target : null);
+            if (interactor) RefreshPrompt(interactor.Target);
+            else RefreshPrompt(null);
         }
 
         private void OnDisable()
@@ -114,21 +127,25 @@ namespace Levels.Level4
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.H)) RequestHint();
             UpdateWatch();
+            if (!showHints) return;
+
+            if (Input.GetKeyDown(KeyCode.H)) RequestHint();
             UpdateHint();
         }
 
         public void RequestHint()
         {
-            if (!level || !level.HintTarget) return;
-            hintStep = hintStep == 0 ? 1 : 2;
+            if (!showHints || !level || !level.HintTarget) return;
+            if (hintStep == 0) hintStep = 1;
+            else hintStep = 2;
             hintUntil = Time.time + 5f;
         }
 
         private void RefreshObjective()
         {
-            string value = level ? level.Objective : string.Empty;
+            string value = string.Empty;
+            if (level) value = level.Objective;
             if (lastObjective != value)
             {
                 lastObjective = value;
@@ -149,7 +166,8 @@ namespace Levels.Level4
         {
             if (!prompt || !promptText) return;
             prompt.transform.parent.gameObject.SetActive(target);
-            promptText.text = target ? target.Prompt : string.Empty;
+            if (target) promptText.text = target.Prompt;
+            else promptText.text = string.Empty;
         }
 
         private void UpdateWatch()
@@ -158,9 +176,18 @@ namespace Levels.Level4
             if (watchIcon)
             {
                 watchIcon.enabled = active;
-                if (active) watchIcon.sprite = watch.Ready ? watchReady : watch.Recharge >= .5f ? watchHalfway : watchCooling;
+                if (active)
+                {
+                    if (watch.Ready) watchIcon.sprite = watchReady;
+                    else if (watch.Recharge >= .5f) watchIcon.sprite = watchHalfway;
+                    else watchIcon.sprite = watchCooling;
+                }
             }
-            if (cooldownText) cooldownText.text = !active ? "WATCH" : watch.Frozen ? "FROZEN" : watch.Ready ? "Q  READY" : "COOLDOWN";
+            if (!cooldownText) return;
+            if (!active) cooldownText.text = "WATCH";
+            else if (watch.Frozen) cooldownText.text = "FROZEN";
+            else if (watch.Ready) cooldownText.text = "Q  READY";
+            else cooldownText.text = "COOLDOWN";
         }
 
         private void UpdateHint()

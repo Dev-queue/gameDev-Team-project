@@ -5,12 +5,12 @@ namespace Levels.Level4
 {
     public sealed class MirrorReflection : MonoBehaviour
     {
-        [SerializeField] private MiraController mira;
-        [SerializeField] private SpriteRenderer source, ghost, glimpse;
-        [SerializeField] private TMP_Text whisper;
-        [SerializeField, TextArea] private string denial;
-        [SerializeField] private float lag = .18f;
-        [SerializeField] private float linger = 1.4f;
+        public MiraController mira;
+        public SpriteRenderer source, ghost, glimpse;
+        public TMP_Text whisper;
+        [TextArea] public string denial;
+        public float lag = .18f;
+        public float linger = 1.4f;
         private Vector2 sample;
         private float until, nextSample;
 

@@ -5,7 +5,7 @@ namespace Levels.Level4
 {
     public abstract class LevelInteractable : MonoBehaviour
     {
-        [SerializeField] private float horizontalRange = 1.4f, verticalRange = 1.8f;
+        public float horizontalRange = 1.4f, verticalRange = 1.8f;
         public abstract bool CanInteract { get; }
         public abstract string Prompt { get; }
         public abstract void Interact();
@@ -18,7 +18,7 @@ namespace Levels.Level4
 
     public sealed class MiraInteractor : MonoBehaviour
     {
-        [SerializeField] private LevelInteractable[] targets;
+        public LevelInteractable[] targets;
         public event Action<LevelInteractable> TargetChanged;
         public LevelInteractable Target { get; private set; }
 
@@ -26,8 +26,11 @@ namespace Levels.Level4
         {
             LevelInteractable nearest = null;
             float distance = float.PositiveInfinity;
-            if (targets != null) foreach (var target in targets)
+            int targetCount = 0;
+            if (targets != null) targetCount = targets.Length;
+            for (int i = 0; i < targetCount; i++)
             {
+                var target = targets[i];
                 if (!target || !target.IsNear(transform.position, Mathf.Abs(transform.lossyScale.x)) || !target.CanInteract) continue;
                 float next = (target.transform.position-transform.position).sqrMagnitude;
                 if (next >= distance) continue;

@@ -5,32 +5,36 @@ namespace Levels.Level4
 {
     public sealed class DoppelgangerController : MonoBehaviour
     {
-        private enum Phase { Waiting, Intro, Telegraph, Flight, Reflection, Recovery, Victory, Finished }
-        [SerializeField] private WallSealer walls;
-        [SerializeField] private DoppelgangerCopySpawner copies;
-        [SerializeField] private HandMirrorAimer aim;
-        [SerializeField] private QTEBar bar;
-        [SerializeField] private FightHealth health;
-        [SerializeField] private AttackProjectile projectile;
-        [SerializeField] private Transform mira;
-        [SerializeField] private TMP_Text objective;
-        [SerializeField] private GameObject endTrigger;
-        [SerializeField] private MirrorReflection[] reflections;
-        [SerializeField] private float[] telegraph = { 1.65f, 1.2f, .85f }, flight = { 1.65f, 1.27f, 1f };
+        private enum Phase { Waiting, Intro, Telegraph, Flight, MissedFlight, Reflection, Recovery, Victory, Finished }
+        public WallSealer walls;
+        public DoppelgangerCopySpawner copies;
+        public HandMirrorAimer aim;
+        public QTEBar bar;
+        public FightHealth health;
+        public AttackProjectile projectile;
+        public Transform mira;
+        public TMP_Text objective;
+        public GameObject endTrigger;
+        public MirrorReflection[] reflections;
+        public float[] telegraph = { 1.65f, 1.2f, .85f }, flight = { 1.65f, 1.27f, 1f };
+        [Min(1)] public int roundsToWin = 10;
+
         private Phase phase;
         private int real, hits;
-        private float next;
+        private float next, flightStarted, flightDuration;
 
         private void OnEnable()
         {
             walls.Sealed += StartFight;
             bar.Resolved += Resolve;
+            aim.SelectionChanged += ShowRound;
         }
 
         private void OnDisable()
         {
             walls.Sealed -= StartFight;
             bar.Resolved -= Resolve;
+            aim.SelectionChanged -= ShowRound;
         }
 
         private void StartFight()
@@ -41,15 +45,17 @@ namespace Levels.Level4
             copies.MoveTo(real);
             aim.Begin(copies.Slots);
             aim.Identify(real);
-            bar.enabled = true;
-            foreach (var reflection in reflections) reflection.EndExploration();
-            objective.text = "Aim at the Doppelgänger.";
+            bar.Show();
+            for (int i = 0; i < reflections.Length; i++)
+                reflections[i].EndExploration();
+            ShowRound();
             Schedule(Phase.Intro, 1.8f);
         }
 
         private void Update()
         {
-            if (phase == Phase.Flight) projectile.Progress(bar.Progress);
+            if (phase == Phase.Flight || phase == Phase.MissedFlight)
+                projectile.Progress(Mathf.Clamp01((Time.time - flightStarted) / flightDuration));
             if (phase == Phase.Reflection) projectile.Progress(1f - Mathf.Clamp01((next - Time.time) / .25f));
             if (Time.time < next) return;
             switch (phase)
@@ -57,21 +63,30 @@ namespace Levels.Level4
                 case Phase.Intro:
                 case Phase.Recovery:
                     if (!bar.Accepting) return;
-                    copies.AttackSpeed(1.65f / telegraph[hits]);
+                    bar.Prepare(hits);
+                    float windup = RoundTiming(telegraph, 1.65f);
+                    copies.AttackSpeed(1.65f / windup);
                     copies.Signal("Attack");
-                    Schedule(Phase.Telegraph, telegraph[hits]);
+                    Schedule(Phase.Telegraph, windup);
                     break;
                 case Phase.Telegraph:
                     if (!bar.Accepting) return;
                     projectile.Begin(copies.Position + Vector3.up * .7f, mira.position);
-                    bar.Begin(flight[hits]);
+                    flightStarted = Time.time;
+                    flightDuration = RoundTiming(flight, 1.65f);
+                    bar.Begin(flightDuration);
                     phase = Phase.Flight;
+                    break;
+                case Phase.MissedFlight:
+                    projectile.Hide();
+                    if (!health.LoseHeart()) return;
+                    Schedule(Phase.Recovery, .55f);
                     break;
                 case Phase.Reflection:
                     projectile.Hide();
                     copies.Signal("Hit");
                     hits++;
-                    if (hits == 3)
+                    if (hits >= roundsToWin)
                     {
                         aim.End();
                         bar.Disarm();
@@ -82,6 +97,7 @@ namespace Levels.Level4
                     real = (real + Random.Range(1, copies.Slots.Length)) % copies.Slots.Length;
                     copies.MoveTo(real);
                     aim.Identify(real);
+                    ShowRound();
                     Schedule(Phase.Recovery, .85f);
                     break;
                 case Phase.Victory:
@@ -93,6 +109,17 @@ namespace Levels.Level4
             }
         }
 
+        private float RoundTiming(float[] timings, float fallback)
+        {
+            if (timings == null || timings.Length == 0) return fallback;
+            return timings[Mathf.Min(hits, timings.Length - 1)];
+        }
+
+        private void ShowRound()
+        {
+            objective.text = $"Target: Mirror {real + 1}   |   Aim: Mirror {aim.SelectedMirror + 1}   |   Round {hits + 1}/{roundsToWin}";
+        }
+
         private void Resolve(bool perfect)
         {
             if (phase != Phase.Flight) return;
@@ -102,10 +129,9 @@ namespace Levels.Level4
                 Schedule(Phase.Reflection, .25f);
                 return;
             }
-            projectile.Hide();
-            if (!health.LoseHeart()) return;
-            walls.ResetAttempt();
-            Schedule(Phase.Recovery, .55f);
+            if (bar.Accepting) bar.label.text = "Missed";
+            phase = Phase.MissedFlight;
+            next = flightStarted + flightDuration;
         }
 
         private void Schedule(Phase state, float delay)

@@ -4,7 +4,7 @@ namespace Levels.Level4
 {
     public sealed class RoomBounds : MonoBehaviour
     {
-        [SerializeField] private BoxCollider2D area, floor;
+        public BoxCollider2D area, floor;
 
         public Transform Room => transform.parent;
         public Bounds Area => area.bounds;

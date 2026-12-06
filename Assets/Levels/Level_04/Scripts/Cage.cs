@@ -4,9 +4,9 @@ namespace Levels.Level4
 {
     public sealed class Cage : MonoBehaviour
     {
-        [SerializeField] private PressurePlate plate;
-        [SerializeField] private Animator animator;
-        [SerializeField] private float liftSeconds = .32f;
+        public PressurePlate plate;
+        public Animator animator;
+        public float liftSeconds = .32f;
 
         private float readyAt;
 

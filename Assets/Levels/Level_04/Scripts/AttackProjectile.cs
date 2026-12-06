@@ -4,7 +4,7 @@ namespace Levels.Level4
 {
     public sealed class AttackProjectile : MonoBehaviour
     {
-        [SerializeField] private SpriteRenderer visual;
+        public SpriteRenderer visual;
         private Vector3 start, end;
         public void Begin(Vector3 from, Vector3 to)
         {

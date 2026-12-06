@@ -5,10 +5,10 @@ namespace Levels.Level4
 {
     public sealed class SceneTransitionTrigger : MonoBehaviour
     {
-        [SerializeField] private ExitDoor exitDoor;
-        [SerializeField] private FightHealth health;
-        [SerializeField] private Inventory inventory, arrivalInventory;
-        [SerializeField] private string scenePath = "Assets/Levels/Level_04/Scenes/EndlessHouse_MirrorHall.unity";
+        public ExitDoor exitDoor;
+        public FightHealth health;
+        public Inventory inventory, arrivalInventory;
+        public string scenePath = "Assets/Levels/Level_04/Scenes/EndlessHouse_MirrorHall.unity";
         private bool loading;
 
         private void Awake()

@@ -5,10 +5,10 @@ namespace Levels.Level4
 {
     public sealed class PressurePlate : MonoBehaviour
     {
-        [SerializeField] private MiraController mira;
-        [SerializeField] private HeavyStatue statue;
-        [SerializeField] private float horizontalRange = .8f, verticalRange = 1.25f;
-        [SerializeField, Min(0f)] private float centerTolerance = .15f;
+        public MiraController mira;
+        public HeavyStatue statue;
+        public float horizontalRange = .8f, verticalRange = 1.25f;
+        [Min(0f)] public float centerTolerance = .15f;
         public const float OriginalRoomX = -5f;
         public event Action<bool> Changed;
         public bool StatueHolding => statue && statue.LockedPlate == this && statue.Body && statue.Body.gameObject.activeInHierarchy;

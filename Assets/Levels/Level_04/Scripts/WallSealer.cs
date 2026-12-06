@@ -5,9 +5,9 @@ namespace Levels.Level4
 {
     public sealed class WallSealer : MonoBehaviour
     {
-        [SerializeField] private Animator miraAnimator;
-        [SerializeField] private MiraController mira;
-        [SerializeField] private Transform checkpoint;
+        public Animator miraAnimator;
+        public MiraController mira;
+        public Transform checkpoint;
         private Vector2 saved;
         private bool started;
         public event Action Sealed;
@@ -16,7 +16,8 @@ namespace Levels.Level4
         {
             if (started || !mira || other.attachedRigidbody != mira.Body) return;
             started = true;
-            saved = checkpoint ? (Vector2)checkpoint.position : mira.Body.position;
+            if (checkpoint) saved = checkpoint.position;
+            else saved = mira.Body.position;
             ResetAttempt();
             mira.enabled = false;
             mira.Body.constraints = RigidbodyConstraints2D.FreezeAll;

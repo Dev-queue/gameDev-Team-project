@@ -1,15 +1,19 @@
+using System;
 using UnityEngine;
 
 namespace Levels.Level4
 {
     public sealed class HandMirrorAimer : MonoBehaviour
     {
-        [SerializeField] private Camera view;
-        [SerializeField] private Inventory inventory;
-        [SerializeField] private Transform reticle;
+        public Camera view;
+        public Inventory inventory;
+        public Transform reticle;
         private MirrorSlot[] slots;
         private int selected, real;
         private Vector3 lastMouse;
+
+        public int SelectedMirror => selected;
+        public event Action SelectionChanged;
         public bool AimedAtReal => slots != null && selected == real && inventory && inventory.Has(LevelItem.HandMirror);
 
         public void Begin(MirrorSlot[] positions)
@@ -29,6 +33,7 @@ namespace Levels.Level4
         private void Update()
         {
             if (slots == null || slots.Length == 0) return;
+            int previousSelection = selected;
             if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A)) selected = (selected + slots.Length - 1) % slots.Length;
             if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D)) selected = (selected + 1) % slots.Length;
             Vector3 mouse = Input.mousePosition;
@@ -40,20 +45,37 @@ namespace Levels.Level4
                         selected = i;
             }
             lastMouse = mouse;
+            if (selected == previousSelection) return;
+
             RefreshGlint();
+            SelectionChanged?.Invoke();
         }
 
         private void RefreshGlint()
         {
             if (slots == null) return;
-            if (reticle) reticle.position = slots[selected].transform.position + Vector3.up * 1.85f;
-            for (int i = 0; i < slots.Length; i++) slots[i].ShowGlint(i == real && i == selected && AimedAtReal);
+            if (reticle)
+            {
+                reticle.position = slots[selected].transform.position + Vector3.up * 2.13f;
+                if (reticle.TryGetComponent(out SpriteRenderer pointer))
+                {
+                    pointer.size = new Vector2(.62f, .14f);
+                    pointer.sortingLayerName = "UI";
+                    pointer.sortingOrder = 5;
+                    if (AimedAtReal) pointer.color = new Color(.42f, 1f, .55f);
+                    else pointer.color = Color.white;
+                }
+            }
+
+            for (int i = 0; i < slots.Length; i++)
+                slots[i].ShowGlint(i == real);
         }
 
         public void End()
         {
             if (slots == null) return;
-            foreach (var slot in slots) slot.ShowGlint(false);
+            for (int i = 0; i < slots.Length; i++)
+                slots[i].ShowGlint(false);
             if (reticle) reticle.gameObject.SetActive(false);
             slots = null;
         }

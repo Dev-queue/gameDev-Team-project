@@ -5,11 +5,11 @@ namespace Levels.Level4
 {
     public sealed class Pickup : LevelInteractable
     {
-        [SerializeField] private Inventory inventory;
-        [SerializeField] private LevelItem item;
-        [SerializeField] private string prompt;
-        [SerializeField] private ClockCabinet cabinet;
-        [SerializeField] private Cage cage;
+        public Inventory inventory;
+        public LevelItem item;
+        public string prompt;
+        public ClockCabinet cabinet;
+        public Cage cage;
         public event Action Collected;
         public override string Prompt => prompt;
         public override bool CanInteract => inventory && (!cabinet || cabinet.CanTakeFragment) && (!cage || cage.Accessible);

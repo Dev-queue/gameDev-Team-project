@@ -6,15 +6,15 @@ namespace Levels.Level4
     public sealed class LevelStateManager : MonoBehaviour
     {
         private enum Progress { FindFirst, PlaceFirst, FindSecond, PlaceSecond, Exit, Complete }
-        [SerializeField] private MiraController mira;
-        [SerializeField] private Inventory inventory;
-        [SerializeField] private LoopManager loop;
-        [SerializeField] private Pickup watch, first, second;
-        [SerializeField] private DoorSlot slotA;
-        [SerializeField] private ExitDoor door;
-        [SerializeField] private VariantSwitcher artRoom, cageRoom;
-        [SerializeField] private HeavyStatue statue;
-        [SerializeField] private Transform plate, exitPoint;
+        public MiraController mira;
+        public Inventory inventory;
+        public LoopManager loop;
+        public Pickup watch, first, second;
+        public DoorSlot slotA;
+        public ExitDoor door;
+        public VariantSwitcher artRoom, cageRoom;
+        public HeavyStatue statue;
+        public Transform plate, exitPoint;
 
         private Progress progress;
         private Vector2 checkpoint;
@@ -60,7 +60,7 @@ namespace Levels.Level4
         {
             Advance(Progress.FindSecond);
             if (artRoom) artRoom.QueueSecondVariant();
-            if (cageRoom) cageRoom.QueueSecondVariant();
+            if (cageRoom) cageRoom.ApplySecondVariant();
         }
 
         private void Advance(Progress next)
@@ -79,7 +79,8 @@ namespace Levels.Level4
                 {
                     case Progress.FindFirst:
                         if (!inventory || !inventory.Watch) return "Find the Pocket Watch in the third room.";
-                        return !loop || loop.LoopCount == 0 ? "Walk forward through the corridor loop." : "Freeze time at the cabinet and take Fragment I.";
+                        if (!loop || loop.LoopCount == 0) return "Walk forward through the corridor loop.";
+                        return "Activate the watch away from the cabinet, then approach and take Fragment I.";
                     case Progress.PlaceFirst: return "Place Fragment I in the exit frame.";
                     case Progress.FindSecond: return "Push the statue onto the plate and take Fragment II. Hold R to queue a statue reset.";
                     case Progress.PlaceSecond: return "Place Fragment II in the exit frame.";
@@ -95,9 +96,18 @@ namespace Levels.Level4
             {
                 switch (progress)
                 {
-                    case Progress.FindFirst: return inventory && inventory.Watch ? (first ? first.transform : null) : (watch ? watch.transform : null);
+                    case Progress.FindFirst:
+                        if (inventory && inventory.Watch)
+                        {
+                            if (first) return first.transform;
+                            return null;
+                        }
+                        if (watch) return watch.transform;
+                        return null;
                     case Progress.PlaceFirst:
-                    case Progress.PlaceSecond: return slotA ? slotA.transform : null;
+                    case Progress.PlaceSecond:
+                        if (slotA) return slotA.transform;
+                        return null;
                     case Progress.FindSecond: return plate;
                     case Progress.Exit: return exitPoint;
                     default: return null;

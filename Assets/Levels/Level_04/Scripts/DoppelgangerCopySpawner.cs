@@ -4,8 +4,8 @@ namespace Levels.Level4
 {
     public sealed class DoppelgangerCopySpawner : MonoBehaviour
     {
-        [SerializeField] private MirrorSlot[] slots;
-        [SerializeField] private Animator copyPrefab;
+        public MirrorSlot[] slots;
+        public Animator copyPrefab;
         private Animator opponent;
         public MirrorSlot[] Slots => slots;
         public Vector3 Position => opponent.transform.position;
@@ -26,7 +26,8 @@ namespace Levels.Level4
         public void AttackSpeed(float speed) => opponent.SetFloat("AttackSpeed", speed);
         public void Shatter()
         {
-            foreach (var slot in slots) slot.Shatter();
+            for (int i = 0; i < slots.Length; i++)
+                slots[i].Shatter();
             Signal("Disappear");
         }
     }

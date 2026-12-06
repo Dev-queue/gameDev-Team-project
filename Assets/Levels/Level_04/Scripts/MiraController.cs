@@ -5,18 +5,25 @@ namespace Levels.Level4
 {
     public sealed class MiraController : MonoBehaviour
     {
-        [SerializeField] private Rigidbody2D body;
-        [SerializeField] private HeavyStatue statue;
-        [SerializeField] private float walkSpeed = 5.5f, pushSpeed = 2.4f, jumpSpeed = 7f;
+        public Rigidbody2D body;
+        public HeavyStatue statue;
+        public float walkSpeed = 5.5f, pushSpeed = 2.4f, jumpSpeed = 7f;
         private readonly RaycastHit2D[] hits = new RaycastHit2D[8];
         private readonly MiraMovement states = new MiraMovement();
-        [SerializeField, Range(.8f, 1.5f)] private float playerSize = 1.25f;
+        [Range(.8f, 1.5f)] public float playerSize = 1.25f;
         private float axis;
         private bool jump;
         private Transform walkTarget;
         public Rigidbody2D Body => body;
         public MiraState State => states.Current;
-        public float Horizontal => body ? body.velocity.x : 0;
+        public float Horizontal
+        {
+            get
+            {
+                if (body) return body.velocity.x;
+                return 0f;
+            }
+        }
         public event Action<MiraState,float> MotionChanged;
 
         public float PlayerSize => Mathf.Clamp(playerSize, .8f, 1.5f);
@@ -55,13 +62,17 @@ namespace Levels.Level4
             if (walkTarget)
             {
                 distance = walkTarget.position.x - body.position.x;
-                movement = Mathf.Abs(distance) > .025f ? Mathf.Sign(distance) : 0f;
+                movement = 0f;
+                if (Mathf.Abs(distance) > .025f) movement = Mathf.Sign(distance);
             }
             bool jumping = !walkTarget && jump && grounded;
             var state = states.Select(grounded && !jumping,Mathf.Abs(movement) > .1f,statue && statue.CanPush(body.position,movement,PlayerSize));
             float speed = state.HorizontalSpeed(walkSpeed,pushSpeed);
             if (walkTarget) speed = Mathf.Min(speed, Mathf.Abs(distance) / Time.fixedDeltaTime);
-            body.velocity = new Vector2(movement * speed,jumping ? jumpSpeed : body.velocity.y);
+            float verticalSpeed;
+            if (jumping) verticalSpeed = jumpSpeed;
+            else verticalSpeed = body.velocity.y;
+            body.velocity = new Vector2(movement * speed, verticalSpeed);
             jump = false;
             MotionChanged?.Invoke(state,body.velocity.x);
         }

@@ -30,8 +30,9 @@ namespace Levels.Level4
             var fragmentTwo = ImportSprite(Items + "/Mirror-Fragment-II.png");
             var pocketWatch = ImportSprite(Items + "/Pocket-Watch.png");
             var mirror = ImportSprite(Items + "/Cracked-Hand-Mirror.png");
-            foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { Art }))
-                ConfigureTexture(AssetDatabase.GUIDToAssetPath(guid), false);
+            var textureGuids = AssetDatabase.FindAssets("t:Texture2D", new[] { Art });
+            for (int i = 0; i < textureGuids.Length; i++)
+                ConfigureTexture(AssetDatabase.GUIDToAssetPath(textureGuids[i]), false);
 
             EditPrefab("Room_01", room => ApplySprite(room, "Variant_Clock/ClockCabinet/Fragment1", fragmentOne));
             EditPrefab("Room_02_ExitDoor", room =>
@@ -56,9 +57,15 @@ namespace Levels.Level4
             bool opened = !preview.IsValid() || !preview.isLoaded;
             bool replaceUntitled = opened && string.IsNullOrEmpty(original.path);
             if (opened)
-                preview = EditorSceneManager.OpenScene(Preview, replaceUntitled ? OpenSceneMode.Single : OpenSceneMode.Additive);
-            foreach (GameObject stage in preview.GetRootGameObjects())
             {
+                var openMode = OpenSceneMode.Additive;
+                if (replaceUntitled) openMode = OpenSceneMode.Single;
+                preview = EditorSceneManager.OpenScene(Preview, openMode);
+            }
+            var stages = preview.GetRootGameObjects();
+            for (int i = 0; i < stages.Length; i++)
+            {
+                var stage = stages[i];
                 var first = stage.transform.Find("Room_01");
                 var second = stage.transform.Find("Room_02_ExitDoor");
                 var third = stage.transform.Find("Room_03");
@@ -99,8 +106,10 @@ namespace Levels.Level4
             texture.filterMode = FilterMode.Bilinear;
             texture.mipmapEnabled = false;
             texture.spritePixelsPerUnit = 100;
-            foreach (string platform in new[] { "Standalone", "Android", "iPhone", "WebGL" })
+            string[] platforms = { "Standalone", "Android", "iPhone", "WebGL" };
+            for (int i = 0; i < platforms.Length; i++)
             {
+                string platform = platforms[i];
                 var platformSettings = texture.GetPlatformTextureSettings(platform);
                 if (!platformSettings.overridden) continue;
                 platformSettings.textureCompression = TextureImporterCompression.Uncompressed;
@@ -157,15 +166,18 @@ namespace Levels.Level4
             float factor = 1920f / Mathf.Max(1f, scaler.referenceResolution.x);
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
-            foreach (var rect in root.GetComponentsInChildren<RectTransform>(true))
+            var rects = root.GetComponentsInChildren<RectTransform>(true);
+            for (int i = 0; i < rects.Length; i++)
             {
+                var rect = rects[i];
                 if (rect == root.transform) continue;
                 rect.anchoredPosition = Round(rect.anchoredPosition * factor);
                 rect.sizeDelta = Round(rect.sizeDelta * factor);
                 rect.localScale = Vector3.one;
             }
-            foreach (var text in root.GetComponentsInChildren<Text>(true))
-                text.fontSize = Mathf.RoundToInt(text.fontSize * factor);
+            var labels = root.GetComponentsInChildren<Text>(true);
+            for (int i = 0; i < labels.Length; i++)
+                labels[i].fontSize = Mathf.RoundToInt(labels[i].fontSize * factor);
         }
 
         private static Vector2 Round(Vector2 v) => new Vector2(Mathf.Round(v.x), Mathf.Round(v.y));

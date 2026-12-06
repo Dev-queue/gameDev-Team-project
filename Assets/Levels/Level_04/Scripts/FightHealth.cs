@@ -6,7 +6,7 @@ namespace Levels.Level4
 {
     public sealed class FightHealth : MonoBehaviour
     {
-        [SerializeField] private Image[] hearts;
+        public Image[] hearts;
         private int remaining = 3;
         public event Action Depleted;
         public bool LoseHeart()

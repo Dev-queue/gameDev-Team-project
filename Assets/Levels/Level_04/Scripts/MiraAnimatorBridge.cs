@@ -4,9 +4,9 @@ namespace Levels.Level4
 {
     public sealed class MiraAnimatorBridge : MonoBehaviour
     {
-        [SerializeField] private MiraController controller;
-        [SerializeField] private Animator animator;
-        [SerializeField] private SpriteRenderer visual;
+        public MiraController controller;
+        public Animator animator;
+        public SpriteRenderer visual;
 
         private void OnEnable()
         {

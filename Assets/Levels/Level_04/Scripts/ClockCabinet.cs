@@ -1,32 +1,61 @@
-using System;
 using UnityEngine;
 
 namespace Levels.Level4
 {
     public sealed class ClockCabinet : MonoBehaviour
     {
-        [SerializeField] private Animator cabinet, clocks;
-        [SerializeField] private SnapRangeSensor range;
-        [SerializeField] private LoopManager loop;
-        [SerializeField] private PocketWatch watch;
-        [SerializeField] private Transform target;
+        public Animator cabinet, clocks;
+        public SnapRangeSensor range;
+        public LoopManager loop;
+        public PocketWatch watch;
+        public Transform target;
         public bool Open { get; private set; }
-        private bool retired;
+        private bool retired, activatedOutOfRange;
 
-        public bool CanTakeFragment => Open && watch && watch.Frozen;
+        private bool FreezeHoldsCabinetOpen => activatedOutOfRange && watch && watch.Frozen;
+        public bool CanTakeFragment => Open && FreezeHoldsCabinetOpen;
+
+        private void OnEnable()
+        {
+            if (watch) watch.Activated += CheckWatchDistance;
+        }
+
+        private void OnDisable()
+        {
+            if (watch) watch.Activated -= CheckWatchDistance;
+            activatedOutOfRange = false;
+        }
+
+        private void CheckWatchDistance()
+        {
+            activatedOutOfRange = range && target && !range.Sample(target.position);
+        }
+
         public void Retire() => retired = true;
 
         private void Update()
         {
             bool frozen = watch && watch.Frozen;
-            if (clocks) clocks.SetBool("Frozen",frozen);
+            if (clocks) clocks.SetBool("Frozen", frozen);
             if (retired || (loop && loop.LoopCount < 1)) return;
-            bool open = frozen || !range || !target || !range.Sample(target.position);
+
+            bool playerInRange = range && target && range.Sample(target.position);
+            bool open = FreezeHoldsCabinetOpen || !playerInRange;
             if (open == Open) return;
+
             Open = open;
             if (!cabinet) return;
-            cabinet.ResetTrigger(open ? "Snap" : "Open");
-            cabinet.SetTrigger(open ? "Open" : "Snap");
+
+            if (open)
+            {
+                cabinet.ResetTrigger("Snap");
+                cabinet.SetTrigger("Open");
+            }
+            else
+            {
+                cabinet.ResetTrigger("Open");
+                cabinet.SetTrigger("Snap");
+            }
         }
     }
 }

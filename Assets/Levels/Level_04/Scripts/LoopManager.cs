@@ -6,10 +6,10 @@ namespace Levels.Level4
     [DefaultExecutionOrder(-100)]
     public sealed class LoopManager : MonoBehaviour
     {
-        [SerializeField] private RoomBounds[] rooms;
-        [SerializeField] private Transform target;
-        [SerializeField] private float roomWidth = 22f;
-        [SerializeField] private BoxCollider2D continuousFloor;
+        public RoomBounds[] rooms;
+        public Transform target;
+        public float roomWidth = 22f;
+        public BoxCollider2D continuousFloor;
         private int centerSlot;
 
         public event Action BeforeRecycle;
@@ -20,8 +20,12 @@ namespace Levels.Level4
         private void Start()
         {
             if (continuousFloor && rooms != null)
-                foreach (var room in rooms)
-                    if (room) room.UseContinuousFloor();
+            {
+                for (int i = 0; i < rooms.Length; i++)
+                {
+                    if (rooms[i]) rooms[i].UseContinuousFloor();
+                }
+            }
             UpdateSlots();
         }
 
@@ -44,8 +48,9 @@ namespace Levels.Level4
         public RoomBounds RoomAt(float x)
         {
             if (rooms == null) return null;
-            foreach (var room in rooms)
+            for (int i = 0; i < rooms.Length; i++)
             {
+                var room = rooms[i];
                 if (!room || !room.Room) continue;
                 var area = room.Area;
                 if (x >= area.min.x && x < area.max.x) return room;

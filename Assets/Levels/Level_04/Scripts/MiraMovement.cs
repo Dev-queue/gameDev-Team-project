@@ -35,7 +35,10 @@ namespace Levels.Level4
 
         public MiraState Select(bool grounded, bool moving, bool pushing)
         {
-            Current = !grounded ? air : !moving ? idle : pushing ? push : walk;
+            if (!grounded) Current = air;
+            else if (!moving) Current = idle;
+            else if (pushing) Current = push;
+            else Current = walk;
             return Current;
         }
     }

@@ -43,7 +43,9 @@ namespace Levels.Level4
             var mira = UnityEngine.Object.Instantiate(source.gameObject).GetComponent<MiraController>();
             mira.name = "Mira";
             mira.transform.position = new Vector3(1.5f, .75f);
-            foreach (var interactor in mira.GetComponentsInChildren<MiraInteractor>(true)) UnityEngine.Object.DestroyImmediate(interactor);
+            var interactors = mira.GetComponentsInChildren<MiraInteractor>(true);
+            for (int i = 0; i < interactors.Length; i++)
+                UnityEngine.Object.DestroyImmediate(interactors[i]);
             Set(mira, "statue", null);
             var inventory = mira.gameObject.GetComponent<Inventory>() ?? mira.gameObject.AddComponent<Inventory>();
             var camera = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener), typeof(CameraFollow));
@@ -64,8 +66,10 @@ namespace Levels.Level4
             light.gameObject.AddComponent<Animator>().runtimeAnimatorController = lightController;
             var floor = Visual(room.transform, "Hall floor", new Vector2(18f, -.35f), new Vector2(37f, .7f), new Color(.13f, .10f, .18f), -4);
             Box(floor.transform, new Vector2(37f, .7f));
-            foreach (float x in new[] {-.4f, 36.4f})
+            float[] boundaryPositions = { -.4f, 36.4f };
+            for (int i = 0; i < boundaryPositions.Length; i++)
             {
+                float x = boundaryPositions[i];
                 var bound = Child(room.transform, "Hall boundary", new Vector2(x, 2f));
                 Box(bound, new Vector2(.7f, 8f));
             }
@@ -123,9 +127,12 @@ namespace Levels.Level4
             var previousWidth = scaler.referenceResolution.x;
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
-            float scale = previousWidth > 0 ? 1920f / previousWidth : 1f;
-            foreach (var rect in hud.GetComponentsInChildren<RectTransform>(true))
+            float scale = 1f;
+            if (previousWidth > 0) scale = 1920f / previousWidth;
+            var layoutRects = hud.GetComponentsInChildren<RectTransform>(true);
+            for (int i = 0; i < layoutRects.Length; i++)
             {
+                var rect = layoutRects[i];
                 if (rect == hud.transform) continue;
                 rect.anchoredPosition = Round(rect.anchoredPosition * scale);
                 rect.sizeDelta = Round(rect.sizeDelta * scale);
@@ -133,8 +140,10 @@ namespace Levels.Level4
             }
             var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
             TMP_Text objective = null;
-            foreach (var item in hud.GetComponentsInChildren<Text>(true))
+            var labels = hud.GetComponentsInChildren<Text>(true);
+            for (int i = 0; i < labels.Length; i++)
             {
+                var item = labels[i];
                 item.enabled = false;
                 var label = Label(item.transform, item.name + " TMP", item.text, Mathf.Max(14, Mathf.Round(item.fontSize * scale)), font);
                 var rect = label.rectTransform;
@@ -147,8 +156,10 @@ namespace Levels.Level4
             if (!objective) throw new InvalidOperationException("Missing Part 1 objective text.");
             objective.text = "Walk through the Mirror Hall.";
             var hearts = hud.GetComponentsInChildren<Image>(true).Where(x => x.name.StartsWith("Heart ", StringComparison.Ordinal)).OrderBy(x => x.name).ToArray();
-            foreach (var rect in hud.GetComponentsInChildren<RectTransform>(true))
+            var hudRects = hud.GetComponentsInChildren<RectTransform>(true);
+            for (int i = 0; i < hudRects.Length; i++)
             {
+                var rect = hudRects[i];
                 if (new[] { "WATCH Slot", "FRAGMENT I Slot", "FRAGMENT II Slot", "Hint Panel", "Interact Panel", "Help Button", "Hint Marker", "Place Fragment Prompt" }.Contains(rect.name))
                     rect.gameObject.SetActive(false);
                 if (rect.parent && rect.parent.name == "MIRROR Slot" && rect.name == "Item Sprite")
@@ -241,8 +252,10 @@ namespace Levels.Level4
             var machine = controller.layers[0].stateMachine;
             var idle = machine.AddState("Idle");
             idle.motion = SpriteClip("Doppelganger_Idle", frames, 0, 4, 8, true);
-            foreach (var rule in new[] { ("Attack", 4, 14, 10), ("Hit", 18, 4, 10), ("Disappear", 22, 14, 10) })
+            var rules = new[] { ("Attack", 4, 14, 10), ("Hit", 18, 4, 10), ("Disappear", 22, 14, 10) };
+            for (int i = 0; i < rules.Length; i++)
             {
+                var rule = rules[i];
                 controller.AddParameter(rule.Item1, AnimatorControllerParameterType.Trigger);
                 var state = machine.AddState(rule.Item1);
                 state.motion = SpriteClip("Doppelganger_" + rule.Item1, frames, rule.Item2, rule.Item3, rule.Item4, false);
@@ -347,7 +360,8 @@ namespace Levels.Level4
         {
             var child = Child(parent, name, position);
             var renderer = child.gameObject.AddComponent<SpriteRenderer>();
-            renderer.sprite = sprite ? sprite : pixel;
+            if (sprite) renderer.sprite = sprite;
+            else renderer.sprite = pixel;
             renderer.drawMode = SpriteDrawMode.Sliced;
             renderer.size = size;
             renderer.color = tint;

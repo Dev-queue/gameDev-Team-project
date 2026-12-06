@@ -5,12 +5,12 @@ namespace Levels.Level4
 {
     public sealed class ExitDoor : MonoBehaviour
     {
-        [SerializeField] private DoorSlot first, second;
-        [SerializeField] private Animator animator;
-        [SerializeField] private Collider2D panel;
-        [SerializeField] private Transform rewardPoint, target;
-        [SerializeField] private Inventory inventory;
-        [SerializeField] private float openingTime = .65f;
+        public DoorSlot first, second;
+        public Animator animator;
+        public Collider2D panel;
+        public Transform rewardPoint, target;
+        public Inventory inventory;
+        public float openingTime = .65f;
         private float opensAt;
         private MiraController walkingMira;
         private bool crossedDoorway;
@@ -51,7 +51,11 @@ namespace Levels.Level4
                 walkingMira = mira;
                 walkingMira.WalkTo(transform);
             }
-            Vector2 position = walkingMira && walkingMira.Body ? walkingMira.Body.position : (Vector2)target.position;
+            Vector2 position;
+            if (walkingMira && walkingMira.Body)
+                position = walkingMira.Body.position;
+            else
+                position = target.position;
             if (walkingMira && !crossedDoorway)
             {
                 if (Mathf.Abs(position.x - transform.position.x) > .09f) return;
@@ -59,7 +63,8 @@ namespace Levels.Level4
                 walkingMira.WalkTo(rewardPoint);
             }
             Vector2 offset = position - (Vector2)rewardPoint.position;
-            float arrivalRange = walkingMira ? .09f : .75f;
+            float arrivalRange = .75f;
+            if (walkingMira) arrivalRange = .09f;
             if (Mathf.Abs(offset.x) > arrivalRange || Mathf.Abs(offset.y) > 1.8f || !inventory.Add(LevelItem.HandMirror)) return;
             if (walkingMira) walkingMira.WalkTo(null);
             walkingMira = null;

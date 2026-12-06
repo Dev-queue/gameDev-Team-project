@@ -4,13 +4,13 @@ namespace Levels.Level4
 {
     public sealed class HeavyStatue : MonoBehaviour
     {
-        [SerializeField] private Rigidbody2D body;
-        [SerializeField] private Rigidbody2D replacement;
-        [SerializeField] private Transform spawn;
-        [SerializeField] private LoopManager loop;
-        [SerializeField] private CameraFollow cameraFollow;
-        [SerializeField] private RoomBounds home;
-        [SerializeField] private float holdDuration = .75f;
+        public Rigidbody2D body;
+        public Rigidbody2D replacement;
+        public Transform spawn;
+        public LoopManager loop;
+        public CameraFollow cameraFollow;
+        public RoomBounds home;
+        public float holdDuration = .75f;
         private const float BelowWorld = -1.5f;
         private bool stageActive, resetPending;
         private float held;
@@ -62,14 +62,38 @@ namespace Levels.Level4
             body.velocity = Vector2.zero;
             body.angularVelocity = 0f;
             if (!playerBody) return;
-            foreach (var statueCollider in body.GetComponentsInChildren<Collider2D>())
-                foreach (var playerCollider in playerBody.GetComponentsInChildren<Collider2D>())
-                    if (!statueCollider.isTrigger && !playerCollider.isTrigger)
-                        Physics2D.IgnoreCollision(statueCollider, playerCollider);
-            foreach (var renderer in body.GetComponentsInChildren<SpriteRenderer>())
-                foreach (var visual in playerBody.GetComponentsInChildren<SpriteRenderer>())
+            IgnorePlayerCollision();
+            SortBehindPlayer();
+        }
+
+        private void IgnorePlayerCollision()
+        {
+            var statueColliders = body.GetComponentsInChildren<Collider2D>();
+            for (int i = 0; i < statueColliders.Length; i++)
+            {
+                var playerColliders = playerBody.GetComponentsInChildren<Collider2D>();
+                for (int j = 0; j < playerColliders.Length; j++)
+                {
+                    if (!statueColliders[i].isTrigger && !playerColliders[j].isTrigger)
+                        Physics2D.IgnoreCollision(statueColliders[i], playerColliders[j]);
+                }
+            }
+        }
+
+        private void SortBehindPlayer()
+        {
+            var statueRenderers = body.GetComponentsInChildren<SpriteRenderer>();
+            for (int i = 0; i < statueRenderers.Length; i++)
+            {
+                var renderer = statueRenderers[i];
+                var playerRenderers = playerBody.GetComponentsInChildren<SpriteRenderer>();
+                for (int j = 0; j < playerRenderers.Length; j++)
+                {
+                    var visual = playerRenderers[j];
                     if (renderer.sortingLayerID == visual.sortingLayerID)
                         renderer.sortingOrder = Mathf.Min(renderer.sortingOrder, visual.sortingOrder - 1);
+                }
+            }
         }
 
         public bool CanPush(Vector2 position, float axis, float playerSize)
@@ -129,22 +153,31 @@ namespace Levels.Level4
             if (!positionRoom || positionRoom.Room != room || !body) return;
             var position = body.position;
             position.x = room.position.x + roomOffset.x;
-            SetPosition(position, LockedPlate ? LockedPlate.transform : room);
+            SetPosition(position, GetStatueParent(room));
         }
 
         private void MoveToSpawn()
         {
             positionRoom = home;
-            var room = home ? home.Room : null;
-            roomOffset = spawn.position - (room ? room.position : Vector3.zero);
+            Transform room = null;
+            if (home) room = home.Room;
+            Vector3 roomPosition = Vector3.zero;
+            if (room) roomPosition = room.position;
+            roomOffset = spawn.position - roomPosition;
             PlaceBody(spawn.position, room);
         }
 
         private void RecoverPosition()
         {
             var room = positionRoom.Room;
-            PlaceBody((Vector2)room.position + roomOffset, LockedPlate ? LockedPlate.transform : room);
+            PlaceBody((Vector2)room.position + roomOffset, GetStatueParent(room));
             if (LockedPlate && body) ApplyLock();
+        }
+
+        private Transform GetStatueParent(Transform room)
+        {
+            if (LockedPlate) return LockedPlate.transform;
+            return room;
         }
 
         private void PlaceBody(Vector2 position, Transform parent)
