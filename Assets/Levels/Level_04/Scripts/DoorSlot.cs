@@ -9,15 +9,22 @@ namespace Levels.Level4
         [SerializeField] private LevelItem fragment;
         [SerializeField] private GameObject placedVisual;
         [SerializeField] private string prompt;
+
         public bool IsFilled { get; private set; }
         public event Action Filled;
+
         public override string Prompt => prompt;
         public override bool CanInteract => inventory && !IsFilled && inventory.Has(fragment);
+
         public override void Interact()
         {
-            if (!CanInteract || !inventory.Use(fragment)) return;
+            if (!CanInteract) return;
+            if (!inventory.Use(fragment)) return;
+
             IsFilled = true;
-            if (placedVisual) placedVisual.SetActive(true);
+            if (placedVisual)
+                placedVisual.SetActive(true);
+
             Filled?.Invoke();
         }
     }
