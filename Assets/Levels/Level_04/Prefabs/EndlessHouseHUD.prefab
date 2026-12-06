@@ -68,7 +68,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3420339644982945067, guid: 83ea0e7cd9960fe4f8ff3e0647cb5f9d, type: 2}
+  m_Sprite: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -148,7 +148,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3420339644982945067, guid: 83ea0e7cd9960fe4f8ff3e0647cb5f9d, type: 2}
+  m_Sprite: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -291,13 +291,14 @@ MonoBehaviour:
   secondFragment: {fileID: 7754617514639906634}
   mirror: {fileID: 804366459276228531}
   fragmentPrompt: {fileID: 345630023069316899}
-  watchReady: {fileID: 21300000, guid: f4e2849d4f56ca34c8f3f3404a7b8dfe, type: 3}
-  watchCooling: {fileID: 21300000, guid: c569498028d7344419c39a82bf2fe84a, type: 3}
-  watchHalfway: {fileID: 21300000, guid: 8514feb2f5a4c524fac3c8a9cae1d253, type: 3}
+  watchReady: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
+  watchCooling: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
+  watchHalfway: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   marker: {fileID: 7537457498089380831}
   canvas: {fileID: 4036156797316013412}
   worldCamera: {fileID: 0}
   help: {fileID: 559665045956774829}
+  hudFont: {fileID: 0}
 --- !u!1 &2178756485494335230
 GameObject:
   m_ObjectHideFlags: 0
@@ -365,7 +366,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3420339644982945067, guid: 83ea0e7cd9960fe4f8ff3e0647cb5f9d, type: 2}
+  m_Sprite: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -434,14 +435,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.87, g: 0.25, b: 0.34, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -373445629973465472, guid: 4c67c3791c6705748875b67bee7850ba, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -679,7 +680,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3420339644982945067, guid: 83ea0e7cd9960fe4f8ff3e0647cb5f9d, type: 2}
+  m_Sprite: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -756,7 +757,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3420339644982945067, guid: 83ea0e7cd9960fe4f8ff3e0647cb5f9d, type: 2}
+  m_Sprite: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -905,14 +906,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.87, g: 0.25, b: 0.34, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -527164127770026528, guid: 4c67c3791c6705748875b67bee7850ba, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1061,14 +1062,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.44, g: 0.86, b: 0.57, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 84201525197e04246836b9b3165a3eac, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1137,14 +1138,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.44, g: 0.86, b: 0.57, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 28e130e57a85b574aa2f9551d2b09c49, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1223,7 +1224,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3420339644982945067, guid: 83ea0e7cd9960fe4f8ff3e0647cb5f9d, type: 2}
+  m_Sprite: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1452,14 +1453,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.44, g: 0.86, b: 0.57, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 078953a1c599c664e99a570e1f58e485, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1528,14 +1529,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.44, g: 0.86, b: 0.57, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f4e2849d4f56ca34c8f3f3404a7b8dfe, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1604,14 +1605,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.44, g: 0.86, b: 0.57, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 28e130e57a85b574aa2f9551d2b09c49, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1848,7 +1849,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3374569701868716716, guid: d1ea3ff1c7b29ac46887c038984d47cf, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1971,7 +1972,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3420339644982945067, guid: 83ea0e7cd9960fe4f8ff3e0647cb5f9d, type: 2}
+  m_Sprite: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2049,7 +2050,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3420339644982945067, guid: 83ea0e7cd9960fe4f8ff3e0647cb5f9d, type: 2}
+  m_Sprite: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2127,7 +2128,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3420339644982945067, guid: 83ea0e7cd9960fe4f8ff3e0647cb5f9d, type: 2}
+  m_Sprite: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2203,7 +2204,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3374569701868716716, guid: d1ea3ff1c7b29ac46887c038984d47cf, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -2272,14 +2273,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.87, g: 0.25, b: 0.34, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3603923841332486920, guid: 4c67c3791c6705748875b67bee7850ba, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7cb746b043aed6647a5223d191c7e702, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
