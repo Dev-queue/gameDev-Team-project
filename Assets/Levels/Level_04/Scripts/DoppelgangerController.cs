@@ -12,14 +12,15 @@ namespace Levels.Level4
         public QTEBar bar;
         public FightHealth health;
         public AttackProjectile projectile;
+        [SerializeField] private AudioClip fightMusic;
         public Transform mira;
         public TMP_Text objective;
         public GameObject endTrigger;
-        public MirrorReflection[] reflections;
         public float[] telegraph = { 1.65f, 1.2f, .85f }, flight = { 1.65f, 1.27f, 1f };
         [Min(1)] public int roundsToWin = 10;
 
         private Phase phase;
+        private MiraAnimatorBridge miraFacing;
         private int real, hits;
         private float next, flightStarted, flightDuration;
 
@@ -41,13 +42,19 @@ namespace Levels.Level4
         {
             if (copies.Slots.Length < 2) return;
 
+            var audio = AudioManager.Instance;
+            if (audio)
+            {
+                if (fightMusic) audio.PlayMusic(fightMusic);
+                else audio.StopMusic();
+            }
+
+            miraFacing = mira.GetComponentInChildren<MiraAnimatorBridge>();
             real = Random.Range(0, copies.Slots.Length);
-            copies.MoveTo(real);
+            copies.MoveTo(real, mira.position.x);
             aim.Begin(copies.Slots);
             aim.Identify(real);
             bar.Show();
-            for (int i = 0; i < reflections.Length; i++)
-                reflections[i].EndExploration();
             ShowRound();
             Schedule(Phase.Intro, 1.8f);
         }
@@ -95,7 +102,7 @@ namespace Levels.Level4
                         break;
                     }
                     real = (real + Random.Range(1, copies.Slots.Length)) % copies.Slots.Length;
-                    copies.MoveTo(real);
+                    copies.MoveTo(real, mira.position.x);
                     aim.Identify(real);
                     ShowRound();
                     Schedule(Phase.Recovery, .85f);
@@ -104,6 +111,12 @@ namespace Levels.Level4
                     walls.Open();
                     endTrigger.SetActive(true);
                     objective.text = "Leave the Mirror Hall.";
+                    var audio = AudioManager.Instance;
+                    if (audio)
+                    {
+                        audio.StopMusic();
+                        audio.PlayMusicSFX(audio.completion);
+                    }
                     phase = Phase.Finished;
                     break;
             }
@@ -117,6 +130,11 @@ namespace Levels.Level4
 
         private void ShowRound()
         {
+            if (miraFacing)
+            {
+                var mirror = copies.Slots[aim.SelectedMirror];
+                miraFacing.Face(mirror.transform.position.x - mira.position.x);
+            }
             objective.text = $"Target: Mirror {real + 1}   |   Aim: Mirror {aim.SelectedMirror + 1}   |   Round {hits + 1}/{roundsToWin}";
         }
 

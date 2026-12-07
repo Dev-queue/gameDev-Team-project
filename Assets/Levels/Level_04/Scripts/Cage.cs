@@ -9,6 +9,7 @@ namespace Levels.Level4
         public float liftSeconds = .32f;
 
         private float readyAt;
+        private bool isLifted;
 
         public bool Accessible => plate && plate.StatueHolding && Time.time >= readyAt;
 
@@ -17,7 +18,8 @@ namespace Levels.Level4
             if (!plate) return;
 
             plate.Changed += SetLifted;
-            SetLifted(plate.Held);
+            isLifted = plate.Held;
+            SetLifted(isLifted);
         }
 
         private void OnDisable()
@@ -32,6 +34,13 @@ namespace Levels.Level4
 
             if (animator)
                 animator.SetBool("Lifted", lifted);
+
+            if (lifted && !isLifted)
+            {
+                var audio = AudioManager.Instance;
+                if (audio) audio.PlayMusicSFX(audio.cageOpen);
+            }
+            isLifted = lifted;
         }
     }
 }

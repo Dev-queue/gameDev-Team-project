@@ -29,8 +29,12 @@ namespace Levels.Level4
                 animator.SetBool("Pushing", state.Pushing);
             }
 
-            if (visual && Mathf.Abs(horizontal) > .1f)
-                visual.flipX = horizontal < 0;
+            if (Mathf.Abs(horizontal) > .1f) Face(horizontal);
+        }
+
+        public void Face(float horizontal)
+        {
+            if (visual) visual.flipX = horizontal < 0f;
         }
     }
 }

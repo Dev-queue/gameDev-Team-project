@@ -11,6 +11,8 @@ namespace Levels.Level4
         [Min(0f)] public float centerTolerance = .15f;
         public const float OriginalRoomX = -5f;
         public event Action<bool> Changed;
+        public event Action ReleasedByMira;
+        private bool miraWasOnPlate;
         public bool StatueHolding => statue && statue.LockedPlate == this && statue.Body && statue.Body.gameObject.activeInHierarchy;
 
         private void Awake()
@@ -33,14 +35,19 @@ namespace Levels.Level4
         {
             if (!StatueHolding && statue && mira && OnPlate(statue.Body, centerTolerance))
                 statue.TryLock(this, mira.Body);
-            bool held = StatueHolding || (mira && OnPlate(mira.Body, horizontalRange));
+            bool miraOnPlate = mira && OnPlate(mira.Body, horizontalRange);
+            bool releasedByMira = miraWasOnPlate && !miraOnPlate;
+            miraWasOnPlate = miraOnPlate;
+            bool held = StatueHolding || miraOnPlate;
             if (held == Held) return;
             Held = held;
             Changed?.Invoke(held);
+            if (!held && releasedByMira) ReleasedByMira?.Invoke();
         }
 
         private void OnDisable()
         {
+            miraWasOnPlate = false;
             if (!Held) return;
             Held = false;
             Changed?.Invoke(false);

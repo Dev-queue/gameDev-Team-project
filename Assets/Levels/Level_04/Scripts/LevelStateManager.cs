@@ -18,7 +18,10 @@ namespace Levels.Level4
 
         private Progress progress;
         private Vector2 checkpoint;
+        private bool cageHintGiven;
+        private PressurePlate cagePlate;
         public event Action Updated;
+        public event Action CageHintRequested;
 
         private void Start() { if (mira && mira.Body) checkpoint = mira.Body.position; }
         private void OnEnable()
@@ -27,6 +30,11 @@ namespace Levels.Level4
             if (loop) loop.LoopCompleted += OnLoop;
             if (first) first.Collected += OnFirst;
             if (second) second.Collected += OnSecond;
+            if (second && second.cage)
+            {
+                cagePlate = second.cage.plate;
+                if (cagePlate) cagePlate.ReleasedByMira += OnCageDropped;
+            }
             if (slotA) slotA.Filled += OnSlotA;
             if (door) { door.Opened += OnDoor; door.Rewarded += OnReward; }
             if (artRoom) artRoom.Swapped += OnArt;
@@ -38,6 +46,7 @@ namespace Levels.Level4
             if (loop) loop.LoopCompleted -= OnLoop;
             if (first) first.Collected -= OnFirst;
             if (second) second.Collected -= OnSecond;
+            if (cagePlate) cagePlate.ReleasedByMira -= OnCageDropped;
             if (slotA) slotA.Filled -= OnSlotA;
             if (door) { door.Opened -= OnDoor; door.Rewarded -= OnReward; }
             if (artRoom) artRoom.Swapped -= OnArt;
@@ -52,6 +61,13 @@ namespace Levels.Level4
         private void OnLoop(int count) => Notify();
         private void OnFirst() => Advance(Progress.PlaceFirst);
         private void OnSecond() => Advance(Progress.PlaceSecond);
+        private void OnCageDropped()
+        {
+            if (progress != Progress.FindSecond || cageHintGiven || !second || !second.cage || !second.cage.isActiveAndEnabled) return;
+            cageHintGiven = true;
+            CageHintRequested?.Invoke();
+        }
+
         private void OnDoor() => Advance(Progress.Exit);
         private void OnReward() => Advance(Progress.Complete);
         private void OnArt() { if (statue) statue.StartStage(); }
@@ -82,7 +98,7 @@ namespace Levels.Level4
                         if (!loop || loop.LoopCount == 0) return "Walk forward through the corridor loop.";
                         return "Activate the watch away from the cabinet, then approach and take Fragment I.";
                     case Progress.PlaceFirst: return "Place Fragment I in the exit frame.";
-                    case Progress.FindSecond: return "Push the statue onto the plate and take Fragment II. Hold R to queue a statue reset.";
+                    case Progress.FindSecond: return "Find a way to keep the cage open for Fragment II. Hold R to queue a statue reset.";
                     case Progress.PlaceSecond: return "Place Fragment II in the exit frame.";
                     case Progress.Exit: return "Walk through the open exit.";
                     default: return "Cracked Hand Mirror collected.";

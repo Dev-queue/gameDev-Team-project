@@ -9,8 +9,10 @@ namespace Levels.Level4
         public LoopManager loop;
         public PocketWatch watch;
         public Transform target;
+        [SerializeField] private AudioClip clockTick;
         public bool Open { get; private set; }
         private bool retired, activatedOutOfRange;
+        private AudioSource tickingSource;
 
         private bool FreezeHoldsCabinetOpen => activatedOutOfRange && watch && watch.Frozen;
         public bool CanTakeFragment => Open && FreezeHoldsCabinetOpen;
@@ -24,6 +26,7 @@ namespace Levels.Level4
         {
             if (watch) watch.Activated -= CheckWatchDistance;
             activatedOutOfRange = false;
+            if (tickingSource) tickingSource.Stop();
         }
 
         private void CheckWatchDistance()
@@ -32,6 +35,28 @@ namespace Levels.Level4
         }
 
         public void Retire() => retired = true;
+
+        private void LateUpdate()
+        {
+            var playerRoom = loop && target ? loop.RoomAt(target.position.x) : null;
+            bool shouldTick = clockTick && playerRoom && transform.IsChildOf(playerRoom.Room) &&
+                (!watch || !watch.Frozen);
+            if (!shouldTick)
+            {
+                if (tickingSource && tickingSource.isPlaying) tickingSource.Stop();
+                return;
+            }
+
+            if (!tickingSource)
+            {
+                tickingSource = gameObject.AddComponent<AudioSource>();
+                tickingSource.playOnAwake = false;
+                tickingSource.loop = true;
+                tickingSource.clip = clockTick;
+            }
+
+            if (!tickingSource.isPlaying) tickingSource.Play();
+        }
 
         private void Update()
         {
@@ -44,6 +69,8 @@ namespace Levels.Level4
             if (open == Open) return;
 
             Open = open;
+            var audio = AudioManager.Instance;
+            if (audio) audio.PlayMusicSFX(open ? audio.cabinetOpen : audio.cabinetClose);
             if (!cabinet) return;
 
             if (open)

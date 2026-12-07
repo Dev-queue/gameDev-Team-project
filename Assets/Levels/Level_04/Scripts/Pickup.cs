@@ -18,6 +18,8 @@ namespace Levels.Level4
         {
             if (!isActiveAndEnabled || !CanInteract || !inventory.Add(item)) return;
             if (cabinet) cabinet.Retire();
+            var audio = AudioManager.Instance;
+            if (audio) audio.PlayMusicSFX(audio.pickup);
             gameObject.SetActive(false);
             Collected?.Invoke();
         }

@@ -68,6 +68,8 @@ namespace Levels.Level4
             if (Mathf.Abs(offset.x) > arrivalRange || Mathf.Abs(offset.y) > 1.8f || !inventory.Add(LevelItem.HandMirror)) return;
             if (walkingMira) walkingMira.WalkTo(null);
             walkingMira = null;
+            var audio = AudioManager.Instance;
+            if (audio) audio.PlayMusicSFX(audio.pickup);
             Rewarded?.Invoke();
         }
     }

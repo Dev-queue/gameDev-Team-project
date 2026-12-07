@@ -3,24 +3,36 @@ using UnityEngine;
 
 namespace Levels.Level4
 {
+    [DefaultExecutionOrder(10)]
     public sealed class WallSealer : MonoBehaviour
     {
         public Animator miraAnimator;
         public MiraController mira;
         public Transform checkpoint;
-        private Vector2 saved;
+        private const float CenterTolerance = .005f;
         private bool started;
         public event Action Sealed;
 
-        private void OnTriggerEnter2D(Collider2D other)
+        private void FixedUpdate()
         {
-            if (started || !mira || other.attachedRigidbody != mira.Body) return;
+            if (started || !mira || !mira.Body) return;
+
+            var body = mira.Body;
+            float centerX = checkpoint ? checkpoint.position.x : transform.position.x;
+            float remaining = centerX - body.position.x;
+            if (Mathf.Abs(remaining) > CenterTolerance)
+            {
+                var velocity = body.velocity;
+                float step = velocity.x * Time.fixedDeltaTime;
+                if (step * remaining > 0f && Mathf.Abs(step) > Mathf.Abs(remaining))
+                    body.velocity = new Vector2(remaining / Time.fixedDeltaTime, velocity.y);
+                return;
+            }
+
             started = true;
-            if (checkpoint) saved = checkpoint.position;
-            else saved = mira.Body.position;
-            ResetAttempt();
             mira.enabled = false;
-            mira.Body.constraints = RigidbodyConstraints2D.FreezeAll;
+            body.velocity = Vector2.zero;
+            body.constraints = RigidbodyConstraints2D.FreezeAll;
             if (miraAnimator)
             {
                 miraAnimator.SetFloat("Speed", 0f);
@@ -30,7 +42,6 @@ namespace Levels.Level4
             Sealed?.Invoke();
         }
 
-        public void ResetAttempt() { if (mira) mira.Respawn(saved); }
 
         public void Open()
         {

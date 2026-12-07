@@ -534,6 +534,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16a5ba6f7436d574ebf31bcfc79e7d3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  clockTick: {fileID: 8300000, guid: 5a156699078d19a41a3b9d12c0b2c581, type: 3}
   cabinet: {fileID: 6087753130548018064}
   clocks: {fileID: 378297354465351401}
   range: {fileID: 7746373805516992201}

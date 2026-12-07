@@ -75,16 +75,11 @@ namespace Levels.Level4
             }
 
             var barrier = Child(room.transform, "Fight Checkpoint Trigger", new Vector2(18f, 0f));
-            Box(barrier, new Vector2(1f, 15f)).isTrigger = true;
             var seal = barrier.gameObject.AddComponent<WallSealer>();
             var checkpoint = Child(barrier, "Checkpoint", new Vector2(0f, .75f));
             Set(seal, "checkpoint", checkpoint);
 
             var slots = new MirrorSlot[4];
-            var reflections = new MirrorReflection[4];
-            var ghosts = new SpriteRenderer[4];
-            var glimpses = new SpriteRenderer[4];
-            string[] lines = {"I didn't see her.", "That wasn't me.", "Nothing happened here.", "I never looked back."};
             float[] positions = { 10.7f, 14.3f, 21.7f, 25.3f };
             for (int i = 0; i < slots.Length; i++)
             {
@@ -103,13 +98,6 @@ namespace Levels.Level4
                 anim.runtimeAnimatorController = mirrorController;
                 slots[i] = anchor.gameObject.AddComponent<MirrorSlot>();
                 Set(slots[i], "glint", glint.gameObject, "animator", anim);
-                ghosts[i] = Visual(anchor, "Lagging Reflection", new Vector2(0f, .6f), new Vector2(1.6f, 1.9f), new Color(.66f, .75f, 1f, .56f), 1);
-                glimpses[i] = Visual(anchor, "Twin Glimpse", new Vector2(.36f, .24f), new Vector2(1.65f, 2.1f), new Color(.99f, .57f, .77f, .41f), 2, sprites[18]);
-                ghosts[i].drawMode = SpriteDrawMode.Simple;
-                ghosts[i].enabled = glimpses[i].enabled = false;
-                Box(anchor, new Vector2(2.6f, 11f)).isTrigger = true;
-                reflections[i] = anchor.gameObject.AddComponent<MirrorReflection>();
-                Set(reflections[i], "ghost", ghosts[i], "glimpse", glimpses[i], "denial", lines[i]);
             }
             var exit = Child(room.transform, "Level 5 (Empty Trigger)", new Vector2(34.5f, 1.5f));
             Box(exit, new Vector2(1.2f, 5f)).isTrigger = true;
@@ -145,6 +133,7 @@ namespace Levels.Level4
             {
                 var item = labels[i];
                 item.enabled = false;
+                if (item.name == "Interact Text") continue;
                 var label = Label(item.transform, item.name + " TMP", item.text, Mathf.Max(14, Mathf.Round(item.fontSize * scale)), font);
                 var rect = label.rectTransform;
                 rect.anchorMin = Vector2.zero;
@@ -164,15 +153,6 @@ namespace Levels.Level4
                     rect.gameObject.SetActive(false);
                 if (rect.parent && rect.parent.name == "MIRROR Slot" && rect.name == "Item Sprite")
                     rect.GetComponent<Image>().enabled = true;
-            }
-            for (int i = 0; i < reflections.Length; i++)
-            {
-                var whisper = Label(hud.transform, "Mirror " + (i + 1) + " Whisper", "", 37, font);
-                whisper.rectTransform.sizeDelta = new Vector2(940, 90);
-                whisper.rectTransform.anchoredPosition = new Vector2(0, -330);
-                whisper.color = new Color(.92f, .8f, .99f);
-                whisper.enabled = false;
-                Set(reflections[i], "mira", mira, "source", mira.GetComponentInChildren<SpriteRenderer>(), "whisper", whisper);
             }
             var panel = UI(hud.transform, "Mirror QTE", new Vector2(560, 112), new Vector2(0, -230));
             Image(panel, new Color(.085f, .06f, .12f, .96f));
@@ -204,7 +184,7 @@ namespace Levels.Level4
             Set(projectile, "visual", shot);
             var handler = fight.AddComponent<DoppelgangerController>();
             Set(handler, "walls", seal, "copies", copies, "aim", aim, "bar", qte, "health", health, "projectile", projectile,
-                "mira", mira.transform, "objective", objective, "endTrigger", exit.gameObject, "reflections", reflections);
+                "mira", mira.transform, "objective", objective, "endTrigger", exit.gameObject);
             Set(fight.AddComponent<SceneTransitionTrigger>(), "health", health, "arrivalInventory", inventory);
             EditorSceneManager.SaveScene(scene, Hall);
 

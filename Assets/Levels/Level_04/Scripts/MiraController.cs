@@ -13,6 +13,7 @@ namespace Levels.Level4
         [Range(.8f, 1.5f)] public float playerSize = 1.25f;
         private float axis;
         private bool jump;
+        private bool statuePushPlaying;
         private Transform walkTarget;
         public Rigidbody2D Body => body;
         public MiraState State => states.Current;
@@ -33,6 +34,17 @@ namespace Levels.Level4
         {
             transform.localScale = new Vector3(PlayerSize, PlayerSize, 1f);
             if (body) body.position = new Vector2(body.position.x, Mathf.Max(body.position.y, GroundClearance));
+        }
+
+        private void OnDisable() => SetStatuePushAudio(false);
+
+        private void SetStatuePushAudio(bool pushing)
+        {
+            if (pushing == statuePushPlaying) return;
+            var audio = AudioManager.Instance;
+            if (!audio) return;
+            audio.SetStatuePushing(pushing);
+            statuePushPlaying = pushing;
         }
 
         private void Update()
@@ -74,12 +86,14 @@ namespace Levels.Level4
             else verticalSpeed = body.velocity.y;
             body.velocity = new Vector2(movement * speed, verticalSpeed);
             jump = false;
+            SetStatuePushAudio(state.Pushing);
             MotionChanged?.Invoke(state,body.velocity.x);
         }
 
         public void Respawn(Vector2 position)
         {
             if (!body) return;
+            SetStatuePushAudio(false);
             body.position = position;
             body.velocity = Vector2.zero;
         }

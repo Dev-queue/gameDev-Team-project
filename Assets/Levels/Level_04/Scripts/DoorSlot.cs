@@ -25,6 +25,8 @@ namespace Levels.Level4
             if (placedVisual)
                 placedVisual.SetActive(true);
 
+            var audio = AudioManager.Instance;
+            if (audio) audio.PlayMusicSFX(audio.fragmentPlaced);
             Filled?.Invoke();
         }
     }

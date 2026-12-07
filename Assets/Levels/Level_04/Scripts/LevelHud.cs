@@ -22,7 +22,8 @@ namespace Levels.Level4
         private bool ownsSdfFont;
         private TMP_Text objectiveText, promptText, cooldownText, hintText;
         private int hintStep;
-        private float hintUntil;
+        private float hintUntil, echoHintUntil;
+        private const string CageHint = "Echo: What else could you leave on the plate to hold it down?";
         private string lastObjective;
 
         private void Awake()
@@ -107,7 +108,11 @@ namespace Levels.Level4
 
         private void OnEnable()
         {
-            if (level) level.Updated += RefreshObjective;
+            if (level)
+            {
+                level.Updated += RefreshObjective;
+                level.CageHintRequested += ShowCageHint;
+            }
             if (inventory) inventory.Changed += RefreshItems;
             if (interactor) interactor.TargetChanged += RefreshPrompt;
             if (showHints && help) help.onClick.AddListener(RequestHint);
@@ -119,7 +124,11 @@ namespace Levels.Level4
 
         private void OnDisable()
         {
-            if (level) level.Updated -= RefreshObjective;
+            if (level)
+            {
+                level.Updated -= RefreshObjective;
+                level.CageHintRequested -= ShowCageHint;
+            }
             if (inventory) inventory.Changed -= RefreshItems;
             if (interactor) interactor.TargetChanged -= RefreshPrompt;
             if (help) help.onClick.RemoveListener(RequestHint);
@@ -128,11 +137,11 @@ namespace Levels.Level4
         private void Update()
         {
             UpdateWatch();
-            if (!showHints) return;
-
-            if (Input.GetKeyDown(KeyCode.H)) RequestHint();
+            if (showHints && Input.GetKeyDown(KeyCode.H)) RequestHint();
             UpdateHint();
         }
+
+        private void ShowCageHint() => echoHintUntil = Time.time + 5f;
 
         public void RequestHint()
         {
@@ -151,6 +160,7 @@ namespace Levels.Level4
                 lastObjective = value;
                 hintStep = 0;
                 hintUntil = 0;
+                echoHintUntil = 0;
             }
             if (objectiveText) objectiveText.text = value;
         }
@@ -209,9 +219,11 @@ namespace Levels.Level4
             }
             if (hint)
             {
-                bool instruction = hintStep == 2 && Time.time < hintUntil && level;
-                hint.transform.parent.gameObject.SetActive(instruction);
-                if (instruction && hintText) hintText.text = level.Objective;
+                bool echoSpeaking = Time.time < echoHintUntil;
+                bool instruction = showHints && hintStep == 2 && Time.time < hintUntil && level;
+                hint.transform.parent.gameObject.SetActive(echoSpeaking || instruction);
+                if (hintText && (echoSpeaking || instruction))
+                    hintText.text = echoSpeaking ? CageHint : level.Objective;
             }
         }
     }
