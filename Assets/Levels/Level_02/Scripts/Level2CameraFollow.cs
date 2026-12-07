@@ -2,52 +2,62 @@ using UnityEngine;
 
 namespace Levels.Level2
 {
-    // Follows Mira on the X axis inside the current area's limits, with optional screen shake.
+    //* The camera follows Mira left/right, but never goes past the edges of the current area.
+    // *It can also shake (hits, lightning, crash).
     public class Level2CameraFollow : MonoBehaviour
     {
-        public Transform target;
-        public float smooth = 6f;
-        public float minX;
-        public float maxX;
+        public Transform target;   // Mira
+        public float smooth = 6f;  // bigger = follows faster
+        public float minX;         // left edge
+        public float maxX;         // right edge
 
-        Vector3 basePos;
-        bool init;
-        float shakeAmount, shakeTime;
+        Vector3 followPos;         // where the camera is without the shake
+        float shakeAmount; //*how strong is the shaske
+        float shakeTime; //*how long left shaking
 
+        void Awake()
+        {
+            followPos = transform.position;
+        }
+
+        // *LateUpdate runs after Mira moved, so the camera doesn't be too quick
         void LateUpdate()
         {
-            if (!init) { basePos = transform.position; init = true; }
-            if (target != null)
-            {
-                float x = Mathf.Clamp(target.position.x, minX, maxX);
-                Vector3 goal = new Vector3(x, basePos.y, basePos.z);
-                basePos = Vector3.Lerp(basePos, goal, smooth * Time.deltaTime);
-            }
+            float x = Mathf.Clamp(target.position.x, minX, maxX);   //*to follow mira but there are min and max x that it cant pass
+            
+            Vector3 goal = new Vector3(x, followPos.y, followPos.z);
+
+
+            followPos = Vector3.Lerp(followPos, goal, smooth * Time.deltaTime);  //*it makes movement smooth not jumpy
+
+            // shake = a small random offset for a short time
             Vector3 offset = Vector3.zero;
-            if (shakeTime > 0f)
+            if (shakeTime > 0f) //*now already shaking
             {
                 shakeTime -= Time.deltaTime;
-                offset = (Vector3)(Random.insideUnitCircle * shakeAmount * Mathf.Clamp01(shakeTime * 4f));
+                offset = Random.insideUnitCircle * shakeAmount;
             }
-            transform.position = basePos + offset;
+            transform.position = followPos + offset;
         }
 
-        public void Shake(float amount, float time)
+        public void Shake(float amount, float time) //*other scripts will call this
         {
-            shakeAmount = shakeTime > 0f ? Mathf.Max(shakeAmount, amount) : amount;
-            shakeTime = Mathf.Max(shakeTime, time);
+            shakeAmount = amount; //*shake this hard
+            shakeTime = time; //*for thi long
         }
 
+        // Changes the edges (day area / night area). snap = jump there right away.
         public void SetBounds(float min, float max, bool snap)
         {
             minX = min;
             maxX = max;
-            if (!init) { basePos = transform.position; init = true; }
-            if (snap && target != null)
+            if (snap) //*means jump to night dont glide
             {
-                basePos = new Vector3(Mathf.Clamp(target.position.x, minX, maxX), basePos.y, basePos.z);
-                transform.position = basePos;
+                followPos = new Vector3(Mathf.Clamp(target.position.x, minX, maxX), followPos.y, followPos.z);
+                transform.position = followPos;
             }
         }
     }
 }
+
+ 

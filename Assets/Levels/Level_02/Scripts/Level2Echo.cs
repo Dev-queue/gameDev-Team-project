@@ -2,60 +2,78 @@ using UnityEngine;
 
 namespace Levels.Level2
 {
-    // The Echo: floats near Mira's shoulder. Press H for a hint about the current area;
-    // press H again for a plain, direct instruction (as described in the GDD).
+    // the echo: the little helper that floats next to mira
+    // X = a hint about where she is. X again = a clearer instruction
     public class Level2Echo : MonoBehaviour
     {
+        // one hint for each part of the street (from x to x)
+        // Serializable so this small class shows up in the inspector and we type the hints there
         [System.Serializable]
         public class Hint
         {
             public float fromX;
             public float toX;
-            [TextArea] public string echoLine;
-            [TextArea] public string plainLine;
+            [TextArea] public string echoLine;    // first press: riddle-like hint
+            [TextArea] public string plainLine;   // second press: plain instruction
         }
 
         public Level2PlayerMovement player;
-        public SpriteRenderer body;
-        public Sprite[] frames;
-        public float framesPerSecond = 12f;
-        public Vector2 offset = new Vector2(1.1f, 2.4f);
+        public SpriteRenderer body;                        // the echo's picture (flying animation is on its animator)
+        public Vector2 offset = new Vector2(1.1f, 2.4f);   // where it floats compared to mira
         public float followSpeed = 4f;
         public KeyCode hintKey = KeyCode.X;
-        public Hint[] hints;
+        public Hint[] hints;                               // the 9 hints
 
-        float animTime;
-        int lastHint = -1;
-        int presses;
+        int lastHint = -1;     // which hint was shown last
+        bool pressedOnce;      // did she already press X once in this area
 
         void Update()
         {
-            if (player == null) return;
-            animTime += Time.deltaTime * framesPerSecond;
-            if (frames != null && frames.Length > 0) body.sprite = frames[(int)animTime % frames.Length];
+            // stay behind mira's shoulder (left or right depending where she faces)
+            float side = -1f;
+            if (player.body.flipX) side = 1f;
+            float bob = Mathf.Sin(Time.time * 2f) * 0.15f;   // small up and down float
+            Vector3 goal = player.transform.position + new Vector3(offset.x * side, offset.y + bob, 0f);
 
-            // float behind Mira's shoulder
-            float side = player.body.flipX ? 1f : -1f;
-            Vector3 goal = player.transform.position + new Vector3(offset.x * side, offset.y + Mathf.Sin(Time.time * 2f) * 0.15f, 0f);
-            if (Vector3.Distance(transform.position, goal) > 15f) transform.position = goal;   // after the night teleport
-            else transform.position = Vector3.Lerp(transform.position, goal, followSpeed * Time.deltaTime);
-            body.flipX = player.body.flipX;
+            if (Vector3.Distance(transform.position, goal) > 15f) transform.position = goal;   // mira teleported (night) so just jump there
+            else transform.position = Vector3.Lerp(transform.position, goal, followSpeed * Time.deltaTime);   // smooth follow
+
+            body.flipX = player.body.flipX;   // face the same way as mira
 
             if (Input.GetKeyDown(hintKey)) ShowHint();
         }
 
         void ShowHint()
         {
+            // find the hint for where mira is right now
             float x = player.transform.position.x;
-            int idx = -1;
+            int found = -1;
             for (int i = 0; i < hints.Length; i++)
-                if (x >= hints[i].fromX && x < hints[i].toX) { idx = i; break; }
-            if (idx < 0) { Level2Manager.Instance.ShowMessage("Echo: Keep going, Mira...", 3f); return; }
+            {
+                if (x >= hints[i].fromX && x < hints[i].toX)
+                {
+                    found = i;
+                    break;   // found it, stop looking
+                }
+            }
 
-            if (idx != lastHint) { lastHint = idx; presses = 0; }
-            string text = presses == 0 ? "Echo: " + hints[idx].echoLine : hints[idx].plainLine;
-            presses = 1;
-            Level2Manager.Instance.ShowMessage(text, 5f);
+            // no hint for this spot
+            if (found == -1)
+            {
+                Level2Manager.Instance.ShowMessage("Echo: Keep going, Mira...", 3f);
+                return;
+            }
+
+            // new area = start again with the riddle one
+            if (found != lastHint)
+            {
+                lastHint = found;
+                pressedOnce = false;
+            }
+
+            if (!pressedOnce) Level2Manager.Instance.ShowMessage("Echo: " + hints[found].echoLine, 5f);   // first press
+            else Level2Manager.Instance.ShowMessage(hints[found].plainLine, 5f);                         // second press
+            pressedOnce = true;
         }
     }
 }

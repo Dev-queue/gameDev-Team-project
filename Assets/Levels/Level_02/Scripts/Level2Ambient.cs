@@ -3,114 +3,118 @@ using UnityEngine;
 
 namespace Levels.Level2
 {
-    // Background life: fireworks and falling leaves by day, rain and lightning storms by night, and the finale fireworks show.
+    // background life: far fireworks and falling leaves in the day, rain and lightning at night,
+    // and the big fireworks show at the end
     public class Level2Ambient : MonoBehaviour
     {
         public Transform cam;
-        public Material alphaMaterial;
-        public Material additiveMaterial;
+        public ParticleSystem rain;     // child of the main camera so it always covers the screen
+        public ParticleSystem leaves;   // child of the main camera too
 
-        static readonly Color[] palette = {
+        // firework colors
+        Color[] colors = {
             new Color(1f, 0.55f, 0.65f), new Color(1f, 0.85f, 0.45f), new Color(0.6f, 0.85f, 1f),
             new Color(0.85f, 0.6f, 1f), new Color(1f, 0.7f, 0.4f), new Color(0.7f, 1f, 0.75f) };
 
-        ParticleSystem rain, leaves;
-        bool night, celebrating;
-        float nextFirework, nextLightning;
+        bool night;
+        bool celebrating;      // true during the end fireworks show
+        float fireworkTimer;   // countdown to the next far firework
+        float lightningTimer;  // countdown to the next sky lightning
 
         void Start()
         {
-            rain = MakeRain();
-            leaves = MakeLeaves();
-            SetNight(false);
+            SetNight(night);
         }
 
+        // the manager calls this when day/night changes
         public void SetNight(bool isNight)
         {
             night = isNight;
-            if (rain == null) return;
-            var re = rain.emission; re.enabled = isNight;
-            var le = leaves.emission; le.enabled = !isNight;
-            if (!isNight) rain.Clear();
-            nextLightning = Time.time + 3f;
-            nextFirework = Time.time + 1f;
+            if (night)
+            {
+                rain.Play();     // rain on
+                leaves.Stop();   // leaves off
+            }
+            else
+            {
+                rain.Stop();
+                rain.Clear();    // remove the drops already falling
+                leaves.Play();
+            }
+            fireworkTimer = 1f;
+            lightningTimer = 3f;
+        }
+
+        // picks a random color from the list
+        Color RandomColor()
+        {
+            return colors[Random.Range(0, colors.Length)];
         }
 
         void Update()
         {
-            var fx = Level2FX.Instance;
-            if (fx == null || cam == null) return;
-            if (!night && !celebrating && Time.time > nextFirework)
+            // ---------- day: small fireworks far away ----------
+            if (!night && !celebrating)
             {
-                nextFirework = Time.time + Random.Range(1.4f, 3.2f);
-                float x = cam.position.x + Random.Range(-8f, 8f);
-                fx.Rocket(new Vector3(x, -1.5f, 0f), new Vector3(x + Random.Range(-1f, 1f), Random.Range(2.3f, 4.6f), 0f), palette[Random.Range(0, palette.Length)], true);
+                fireworkTimer -= Time.deltaTime;
+                if (fireworkTimer <= 0f)
+                {
+                    fireworkTimer = Random.Range(1.4f, 3.2f);   // next one in 1.4 to 3.2 sec
+                    float x = cam.position.x + Random.Range(-8f, 8f);   // somewhere on screen
+                    Vector3 from = new Vector3(x, -1.5f, 0f);
+                    Vector3 to = new Vector3(x + Random.Range(-1f, 1f), Random.Range(2.3f, 4.6f), 0f);
+                    Level2FX.Instance.Rocket(from, to, RandomColor(), true);   // true = far, behind the buildings
+                    Level2AudioManager.Instance.PlaySFX(Level2AudioManager.Instance.firework, 0.12f);   // very quiet, its far
+                }
             }
-            if (night && Time.time > nextLightning)
+
+            // ---------- night: lightning in the sky ----------
+            if (night)
             {
-                nextLightning = Time.time + Random.Range(5f, 10f);
-                StartCoroutine(SkyLightning());
+                lightningTimer -= Time.deltaTime;
+                if (lightningTimer <= 0f)
+                {
+                    lightningTimer = Random.Range(5f, 10f);   // next one in 5 to 10 sec
+                    StartCoroutine(SkyLightning());
+                }
             }
         }
 
         IEnumerator SkyLightning()
         {
-            var fx = Level2FX.Instance;
             float x = cam.position.x + Random.Range(-7f, 7f);
-            fx.Bolt(new Vector3(x, 6.5f, 0f), new Vector3(x + Random.Range(-2.5f, 2.5f), Random.Range(0.5f, 2.5f), 0f), 0.1f, true);
-            fx.Flash(new Color(0.85f, 0.9f, 1f, 0.45f), 0.25f);
+            Vector3 top = new Vector3(x, 6.5f, 0f);
+            Vector3 bottom = new Vector3(x + Random.Range(-2.5f, 2.5f), Random.Range(0.5f, 2.5f), 0f);
+            Level2FX.Instance.Bolt(top, bottom, 0.1f, true);   // thin far bolt
+            Level2AudioManager.Instance.PlaySFX(Level2AudioManager.Instance.thunder, 0.35f);
+
+            // two quick flashes then a small shake (the thunder)
+            Level2FX.Instance.Flash(new Color(0.85f, 0.9f, 1f, 0.45f), 0.25f);
             yield return new WaitForSeconds(0.12f);
-            fx.Flash(new Color(0.85f, 0.9f, 1f, 0.3f), 0.35f);
+            Level2FX.Instance.Flash(new Color(0.85f, 0.9f, 1f, 0.3f), 0.35f);
             yield return new WaitForSeconds(0.35f);
-            fx.Shake(0.07f, 0.35f);   // distant thunder
+            Level2FX.Instance.Shake(0.07f, 0.35f);
         }
 
-        public void Celebrate() { StartCoroutine(CelebrateRoutine()); }
+        // the fireworks show when the level is done
+        public void Celebrate()
+        {
+            StartCoroutine(CelebrateRoutine());
+        }
 
         IEnumerator CelebrateRoutine()
         {
             celebrating = true;
-            var fx = Level2FX.Instance;
-            for (int i = 0; i < 16; i++)
+            for (int i = 0; i < 16; i++)   // 16 rockets
             {
                 float x = cam.position.x + Random.Range(-7f, 7f);
-                fx.Rocket(new Vector3(x, -3.5f, 0f), new Vector3(x + Random.Range(-1.5f, 1.5f), Random.Range(0.5f, 4f), 0f), palette[Random.Range(0, palette.Length)], false);
-                yield return new WaitForSeconds(Random.Range(0.12f, 0.3f));
+                Vector3 from = new Vector3(x, -3.5f, 0f);
+                Vector3 to = new Vector3(x + Random.Range(-1.5f, 1.5f), Random.Range(0.5f, 4f), 0f);
+                Level2FX.Instance.Rocket(from, to, RandomColor(), false);   // false = big ones in front
+                Level2AudioManager.Instance.PlaySFX(Level2AudioManager.Instance.firework, 0.4f);
+                yield return new WaitForSeconds(Random.Range(0.12f, 0.3f));   // small random gap between rockets
             }
             celebrating = false;
-        }
-
-        ParticleSystem MakeRain()
-        {
-            var go = new GameObject("Rain"); go.transform.SetParent(cam, false); go.transform.localPosition = new Vector3(2f, 6.5f, 10f);
-            var ps = go.AddComponent<ParticleSystem>(); ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-            var main = ps.main; main.loop = true; main.simulationSpace = ParticleSystemSimulationSpace.World; main.startLifetime = 0.9f;
-            main.startSpeed = 0f; main.startSize = 0.05f; main.startColor = new Color(0.78f, 0.84f, 1f, 0.35f); main.maxParticles = 2000;
-            var vel = ps.velocityOverLifetime; vel.enabled = true; vel.space = ParticleSystemSimulationSpace.World;
-            vel.x = new ParticleSystem.MinMaxCurve(-3.2f, -2.8f); vel.y = new ParticleSystem.MinMaxCurve(-17f, -20f); vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
-            var em = ps.emission; em.rateOverTime = 260f;
-            var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(26f, 0.1f, 0.1f);
-            var r = go.GetComponent<ParticleSystemRenderer>(); r.material = alphaMaterial; r.renderMode = ParticleSystemRenderMode.Stretch;
-            r.velocityScale = 0.035f; r.lengthScale = 1.5f; r.sortingOrder = 15;
-            ps.Play();
-            return ps;
-        }
-
-        ParticleSystem MakeLeaves()
-        {
-            var go = new GameObject("Leaves"); go.transform.SetParent(cam, false); go.transform.localPosition = new Vector3(3f, 6f, 10f);
-            var ps = go.AddComponent<ParticleSystem>(); ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-            var main = ps.main; main.loop = true; main.simulationSpace = ParticleSystemSimulationSpace.World; main.startLifetime = 8f;
-            main.startSpeed = 0f; main.startSize = new ParticleSystem.MinMaxCurve(0.1f, 0.2f);
-            main.startColor = new ParticleSystem.MinMaxGradient(new Color(0.8f, 0.45f, 0.3f, 0.9f), new Color(0.9f, 0.7f, 0.45f, 0.9f));
-            var vel = ps.velocityOverLifetime; vel.enabled = true; vel.space = ParticleSystemSimulationSpace.World;
-            vel.x = new ParticleSystem.MinMaxCurve(-1.6f, -0.6f); vel.y = new ParticleSystem.MinMaxCurve(-1.4f, -0.8f); vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
-            var noise = ps.noise; noise.enabled = true; noise.strength = 0.6f; noise.frequency = 0.4f;
-            var em = ps.emission; em.rateOverTime = 5f;
-            var sh = ps.shape; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(24f, 0.1f, 0.1f);
-            var r = go.GetComponent<ParticleSystemRenderer>(); r.material = alphaMaterial; r.sortingOrder = 15;
-            ps.Play();
-            return ps;
         }
     }
 }

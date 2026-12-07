@@ -4,155 +4,202 @@ using UnityEngine.UI;
 
 namespace Levels.Level2
 {
-    // All the "juice" in one place: sparkles, dust, debris, fireworks, lightning bolts, screen flash and camera shake.
+    // all the special effects in one place: sparkles, dust, fireworks, lightning, screen flash and camera shake
+    // the particle systems are children of "FX" in the scene (click them to change colors / sizes)
     public class Level2FX : MonoBehaviour
     {
+        // static so any script can do Level2FX.Instance.Sparkle(...)
         public static Level2FX Instance;
 
-        public Material additiveMaterial;   // glowing particles
-        public Material alphaMaterial;      // dust / debris
-        public Material lineMaterial;       // lightning core
-        public Level2CameraFollow cameraFollow;
-        public Image flashImage;
+        [Header("Particle systems (children of FX)")]
+        public ParticleSystem glow;           // glowing dots: sparkles
+        public ParticleSystem fireworks;      // fireworks in front of the street
+        public ParticleSystem fireworksFar;   // small fireworks far behind the buildings
+        public ParticleSystem debris;         // dust and broken pieces (these fall down)
 
-        ParticleSystem glow, fireworks, fireworksFar, debris;
+        [Header("Other")]
+        public GameObject boltPrefab;         // lightning bolt prefab (2 line renderers: Core + Glow)
+        public Level2CameraFollow cameraFollow;
+        public Image flashImage;              // the full screen image used for the color flash
 
         void Awake()
         {
-            Instance = this;
-            glow = Make("Glow", additiveMaterial, 0f, 30);
-            fireworks = Make("Fireworks", additiveMaterial, 0.35f, 30);
-            fireworksFar = Make("FireworksFar", additiveMaterial, 0.25f, -50);
-            debris = Make("Debris", alphaMaterial, 1.4f, 25);
+            Instance = this;   // i am the FX
         }
 
-        ParticleSystem Make(string n, Material mat, float gravity, int sorting)
+        // makes ONE particle right now: where, how fast, what color, how big, how long it lives
+        // (the particle systems have emission off, so they only make particles when we call this)
+        void Emit(ParticleSystem ps, Vector3 position, Vector2 velocity, Color color, float size, float lifetime)
         {
-            var go = new GameObject("FX_" + n);
-            go.transform.SetParent(transform, false);
-            var ps = go.AddComponent<ParticleSystem>();
-            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-            var main = ps.main;
-            main.loop = false; main.playOnAwake = false; main.simulationSpace = ParticleSystemSimulationSpace.World;
-            main.gravityModifier = gravity; main.maxParticles = 5000; main.startSpeed = 0f;
-            var em = ps.emission; em.enabled = false;
-            var sh = ps.shape; sh.enabled = false;
-            var col = ps.colorOverLifetime; col.enabled = true;
-            var g = new Gradient();
-            g.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-                      new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 0.55f), new GradientAlphaKey(0f, 1f) });
-            col.color = g;
-            var sz = ps.sizeOverLifetime; sz.enabled = true; sz.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 1f, 1f, 0.25f));
-            var r = go.GetComponent<ParticleSystemRenderer>(); r.material = mat; r.sortingOrder = sorting;
-            ps.Play();
-            return ps;
+            ParticleSystem.EmitParams p = new ParticleSystem.EmitParams();   // the settings for this one particle
+            p.position = position;
+            p.velocity = velocity;
+            p.startColor = color;
+            p.startSize = size;
+            p.startLifetime = lifetime;
+            ps.Emit(p, 1);   // make it
         }
 
-        void Emit(ParticleSystem ps, Vector3 pos, Vector2 vel, Color c, float size, float life)
-        {
-            var ep = new ParticleSystem.EmitParams { position = pos, velocity = vel, startColor = c, startSize = size, startLifetime = life };
-            ps.Emit(ep, 1);
-        }
-
-        public void Sparkle(Vector3 pos, Color c, int count = 18)
+        // small glowing dots flying out in random directions
+        public void Sparkle(Vector3 position, Color color, int count)
         {
             for (int i = 0; i < count; i++)
-                Emit(glow, pos, Random.insideUnitCircle * Random.Range(1f, 4f), c, Random.Range(0.12f, 0.32f), Random.Range(0.35f, 0.9f));
-            Emit(glow, pos, Vector2.zero, new Color(c.r, c.g, c.b, 0.55f), 1.8f, 0.3f);
+            {
+                Vector2 velocity = Random.insideUnitCircle * Random.Range(1f, 4f);   // random direction and speed
+                Emit(glow, position, velocity, color, Random.Range(0.12f, 0.32f), Random.Range(0.35f, 0.9f));
+            }
+            // one big soft glow in the middle
+            Emit(glow, position, Vector2.zero, new Color(color.r, color.g, color.b, 0.55f), 1.8f, 0.3f);
         }
 
-        public void Dust(Vector3 pos)
+        // a puff of dust at mira's feet
+        public void Dust(Vector3 position)
         {
             for (int i = 0; i < 9; i++)
-                Emit(debris, pos + new Vector3(Random.Range(-0.3f, 0.3f), 0.05f, 0f), new Vector2(Random.Range(-1.6f, 1.6f), Random.Range(0.4f, 1.4f)),
-                     new Color(0.86f, 0.8f, 0.72f, 0.55f), Random.Range(0.25f, 0.5f), Random.Range(0.3f, 0.55f));
+            {
+                Vector3 pos = position + new Vector3(Random.Range(-0.3f, 0.3f), 0.05f, 0f);
+                Vector2 velocity = new Vector2(Random.Range(-1.6f, 1.6f), Random.Range(0.4f, 1.4f));   // sideways and a bit up
+                Emit(debris, pos, velocity, new Color(0.86f, 0.8f, 0.72f, 0.55f), Random.Range(0.25f, 0.5f), Random.Range(0.3f, 0.55f));
+            }
         }
 
-        public void Debris(Vector3 pos, Color c, int count)
+        // broken pieces jumping up then falling (flower pot, lightning hit)
+        public void Debris(Vector3 position, Color color, int count)
         {
             for (int i = 0; i < count; i++)
-                Emit(debris, pos, new Vector2(Random.Range(-3.5f, 3.5f), Random.Range(1.5f, 6f)), c, Random.Range(0.1f, 0.25f), Random.Range(0.6f, 1.1f));
+            {
+                Vector2 velocity = new Vector2(Random.Range(-3.5f, 3.5f), Random.Range(1.5f, 6f));
+                Emit(debris, position, velocity, color, Random.Range(0.1f, 0.25f), Random.Range(0.6f, 1.1f));
+            }
         }
 
-        public void Firework(Vector3 pos, Color c, int count = 70, float power = 4.2f, bool far = false)
+        // a circle of dots exploding outwards
+        public void Firework(Vector3 position, Color color, int count, float power, bool far)
         {
-            var ps = far ? fireworksFar : fireworks;
-            float scale = far ? 0.6f : 1f;
+            ParticleSystem ps = fireworks;
+            float scale = 1f;
+            if (far)
+            {
+                ps = fireworksFar;
+                scale = 0.6f;   // far fireworks are smaller
+            }
+
             for (int i = 0; i < count; i++)
             {
-                float a = i * Mathf.PI * 2f / count + Random.Range(-0.05f, 0.05f);
-                Vector2 v = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * power * scale * Random.Range(0.8f, 1.05f);
-                Color cc = Random.value < 0.25f ? Color.white : c;
-                Emit(ps, pos, v, cc, Random.Range(0.1f, 0.2f) * scale, Random.Range(1.0f, 1.7f));
+                // spread the dots evenly around a circle (cos and sin of the angle = a direction)
+                float angle = i * Mathf.PI * 2f / count;
+                Vector2 velocity = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * power * scale * Random.Range(0.8f, 1.05f);
+
+                Color dotColor = color;
+                if (Random.value < 0.25f) dotColor = Color.white;   // some white dots look nicer
+                Emit(ps, position, velocity, dotColor, Random.Range(0.1f, 0.2f) * scale, Random.Range(1f, 1.7f));
             }
-            Emit(ps, pos, Vector2.zero, new Color(c.r, c.g, c.b, 0.7f), 3.5f * scale, 0.25f);
+            Emit(ps, position, Vector2.zero, new Color(color.r, color.g, color.b, 0.7f), 3.5f * scale, 0.25f);   // big flash in the middle
         }
 
-        public void Rocket(Vector3 from, Vector3 to, Color c, bool far = false) { StartCoroutine(RocketRoutine(from, to, c, far)); }
-
-        IEnumerator RocketRoutine(Vector3 from, Vector3 to, Color c, bool far)
+        // a rocket flies up then explodes into a firework
+        public void Rocket(Vector3 from, Vector3 to, Color color, bool far)
         {
-            var ps = far ? fireworksFar : fireworks;
-            float t = 0f, dur = Random.Range(0.6f, 0.9f);
-            while (t < dur)
+            StartCoroutine(RocketRoutine(from, to, color, far));
+        }
+
+        IEnumerator RocketRoutine(Vector3 from, Vector3 to, Color color, bool far)
+        {
+            ParticleSystem ps = fireworks;
+            float size = 0.12f;
+            if (far)
             {
-                t += Time.deltaTime;
-                Vector3 p = Vector3.Lerp(from, to, 1f - (1f - t / dur) * (1f - t / dur));
-                Emit(ps, p, new Vector2(Random.Range(-0.3f, 0.3f), -0.5f), new Color(1f, 0.85f, 0.6f, 0.9f), far ? 0.07f : 0.12f, 0.4f);
+                ps = fireworksFar;
+                size = 0.07f;
+            }
+
+            float flyTime = Random.Range(0.6f, 0.9f);
+            for (float t = 0f; t < flyTime; t += Time.deltaTime)
+            {
+                Vector3 pos = Vector3.Lerp(from, to, t / flyTime);   // moving from the bottom to the top
+                Emit(ps, pos, new Vector2(0f, -0.5f), new Color(1f, 0.85f, 0.6f, 0.9f), size, 0.4f);   // the trail
                 yield return null;
             }
-            Firework(to, c, far ? 50 : 80, far ? 3.2f : 4.5f, far);
+
+            // reached the top = boom
+            if (far) Firework(to, color, 50, 3.2f, true);
+            else Firework(to, color, 80, 4.5f, false);
         }
 
-        public void Shake(float amount, float time) { if (cameraFollow != null) cameraFollow.Shake(amount, time); }
-
-        public void Flash(Color c, float time) { if (flashImage != null) StartCoroutine(FlashRoutine(c, time)); }
-
-        IEnumerator FlashRoutine(Color c, float time)
+        // asks the camera to shake
+        public void Shake(float amount, float time)
         {
-            for (float t = 0f; t < time; t += Time.unscaledDeltaTime)
+            cameraFollow.Shake(amount, time);
+        }
+
+        // the whole screen flashes a color and fades back
+        public void Flash(Color color, float time)
+        {
+            StartCoroutine(FlashRoutine(color, time));
+        }
+
+        IEnumerator FlashRoutine(Color color, float time)
+        {
+            for (float t = 0f; t < time; t += Time.deltaTime)
             {
-                flashImage.color = new Color(c.r, c.g, c.b, c.a * (1f - t / time));
+                float alpha = color.a * (1f - t / time);   // fades out
+                flashImage.color = new Color(color.r, color.g, color.b, alpha);
                 yield return null;
             }
-            flashImage.color = new Color(0f, 0f, 0f, 0f);
+            flashImage.color = Color.clear;   // fully invisible again
         }
 
-        // Jagged lightning bolt with a soft glow, fades out quickly.
-        public void Bolt(Vector3 top, Vector3 bottom, float width = 0.16f, bool far = false) { StartCoroutine(BoltRoutine(top, bottom, width, far)); }
+        // a zig zag lightning bolt from top to bottom that fades out fast
+        public void Bolt(Vector3 top, Vector3 bottom, float width, bool far)
+        {
+            StartCoroutine(BoltRoutine(top, bottom, width, far));
+        }
 
         IEnumerator BoltRoutine(Vector3 top, Vector3 bottom, float width, bool far)
         {
-            int n = 14;
-            var pts = new Vector3[n];
-            for (int i = 0; i < n; i++)
+            // 14 points from top to bottom, the middle ones moved left/right randomly = zig zag
+            Vector3[] points = new Vector3[14];
+            for (int i = 0; i < points.Length; i++)
             {
-                float k = i / (float)(n - 1);
-                Vector3 p = Vector3.Lerp(top, bottom, k);
-                if (i > 0 && i < n - 1) p.x += Random.Range(-0.7f, 0.7f) * (1f - k * 0.5f);
-                pts[i] = p;
+                float k = i / 13f;
+                points[i] = Vector3.Lerp(top, bottom, k);
+                if (i > 0 && i < 13) points[i].x += Random.Range(-0.7f, 0.7f);
             }
-            var go = new GameObject("LightningBolt");
-            var core = MakeLine(go.transform, lineMaterial, width, new Color(1f, 1f, 1f, 1f), far ? -40 : 28, pts);
-            var halo = MakeLine(go.transform, additiveMaterial, width * 6f, new Color(0.6f, 0.75f, 1f, 0.8f), far ? -41 : 27, pts);
+
+            GameObject bolt = Instantiate(boltPrefab);   // make a copy of the bolt prefab
+            LineRenderer core = bolt.transform.Find("Core").GetComponent<LineRenderer>();   // thin white line
+            LineRenderer halo = bolt.transform.Find("Glow").GetComponent<LineRenderer>();   // wide blue glow
+
+            // put the zig zag points in both lines
+            core.positionCount = points.Length;
+            core.SetPositions(points);
+            core.startWidth = width;
+            core.endWidth = width * 0.4f;
+
+            halo.positionCount = points.Length;
+            halo.SetPositions(points);
+            halo.startWidth = width * 6f;
+            halo.endWidth = width * 2.4f;
+
+            // far lightning is drawn behind the buildings
+            if (far)
+            {
+                core.sortingOrder = -40;
+                halo.sortingOrder = -41;
+            }
+
+            // fade out over 0.35 sec with a little flicker
             for (float t = 0f; t < 0.35f; t += Time.deltaTime)
             {
-                float a = (1f - t / 0.35f) * (Random.value > 0.25f ? 1f : 0.3f);
-                core.startColor = core.endColor = new Color(1f, 1f, 1f, a);
-                halo.startColor = halo.endColor = new Color(0.6f, 0.75f, 1f, 0.8f * a);
+                float alpha = 1f - t / 0.35f;
+                if (Random.value < 0.25f) alpha *= 0.3f;   // random flicker
+                core.startColor = new Color(1f, 1f, 1f, alpha);
+                core.endColor = core.startColor;
+                halo.startColor = new Color(0.6f, 0.75f, 1f, 0.8f * alpha);
+                halo.endColor = halo.startColor;
                 yield return null;
             }
-            Destroy(go);
-        }
-
-        LineRenderer MakeLine(Transform parent, Material m, float w, Color c, int sorting, Vector3[] pts)
-        {
-            var g = new GameObject("Line"); g.transform.SetParent(parent, false);
-            var lr = g.AddComponent<LineRenderer>();
-            lr.material = m; lr.positionCount = pts.Length; lr.SetPositions(pts);
-            lr.startWidth = w; lr.endWidth = w * 0.4f; lr.startColor = lr.endColor = c; lr.sortingOrder = sorting;
-            lr.numCornerVertices = 2; lr.numCapVertices = 2;
-            return lr;
+            Destroy(bolt);   // delete the bolt
         }
     }
 }

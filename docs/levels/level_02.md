@@ -24,12 +24,13 @@ Story link: first memories of Mira's twin (drawing piece + matching bracelet). T
 
 ## Assets needed
 
-- [ ] Street background (day + night)
-- [ ] Shop buildings / rooftops
-- [ ] Awnings (bouncy + falling)
-- [ ] Streetlamp + light glow
-- [ ] Car (moving) + overturned car
-- [ ] Road, sidewalk, crosswalk
+- [x] Street background (day + night)
+- [x] Shop buildings / rooftops
+- [x] Awnings (bouncy + falling)
+- [x] Streetlamp + light glow
+- [x] Car (moving) + overturned car
+- [x] Road, sidewalk, crosswalk (part of the night background)
+- [x] Music (day lullaby, night rain version) and 13 sound effects in `Audio/`
 - [x] Mira, The Shadow, The Echo, Drawing Piece, Bracelet, Paper Airplane, HUD (from shared asset pack)
 
 ## Extra features (elaborated version)
@@ -43,6 +44,14 @@ Story link: first memories of Mira's twin (drawing piece + matching bracelet). T
 - [x] 6 hidden Memory Fragments, counted on the HUD and scored on the end screen
 - [x] The Echo floats beside Mira; X gives a hint, X again gives a plain instruction
 - [x] End: fireworks show, then "Level 2 Complete" with the drawing-piece memory
+
+## How it follows the labs
+
+- Animator controllers in `Animations/` (Mira: Idle/Walk/Run + Jump/Fall blend tree; Shadow: Idle/Reach/Blocked; Echo: Fly), driven by parameters from the scripts
+- Reusable prefabs in `Prefabs/` (car, streetlamp, awnings, falling pot, lightning trap, checkpoint, pickups, heart bullet, lightning bolt)
+- Particle systems are normal scene objects (FX children, Rain and Leaves on the Main Camera), edited in the Inspector
+- Audio Manager (`Level2AudioManager`): one music source + one SFX source; scripts call `Level2AudioManager.Instance.PlaySFX(Level2AudioManager.Instance.jump)`
+- `Level2Manager.nextSceneName`: set it to the Level 3 scene name and ENTER on the end screen loads it (needs the scene in Build Settings, which the team lead owns)
 
 ## Controls
 
