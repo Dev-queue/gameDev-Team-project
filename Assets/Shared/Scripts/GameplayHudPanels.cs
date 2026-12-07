@@ -18,8 +18,12 @@ namespace Distorted.SystemUI
         [SerializeField] private UnityEvent useMirror = new UnityEvent();
         [SerializeField] private UnityEvent useToyHeartgun = new UnityEvent();
 
+        private ScrapbookPanel scrapbook;
+
+        private void Awake() => scrapbook = GetComponent<ScrapbookPanel>();
+
         public bool BlocksGameplay => settingsPanel.activeSelf || helpPanel.activeSelf ||
-            (journalPanel != null && journalPanel.activeSelf);
+            (journalPanel != null && journalPanel.activeSelf) || (scrapbook != null && scrapbook.IsOpen);
         public Vector2 MoveInput => BlocksGameplay || Time.timeScale == 0f ? Vector2.zero :
             Vector2.ClampMagnitude(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")), 1f);
 
@@ -64,10 +68,31 @@ namespace Distorted.SystemUI
 
         public void ToggleSettings() => TogglePanel(settingsPanel);
         public void ToggleHelp() => TogglePanel(helpPanel);
-        public void ToggleJournal() => TogglePanel(journalPanel);
+        public void ToggleJournal()
+        {
+            if (mainMenuMode)
+                return;
+
+            if (scrapbook == null)
+            {
+                TogglePanel(journalPanel);
+                return;
+            }
+
+            if (scrapbook.IsOpen)
+            {
+                scrapbook.Close();
+                return;
+            }
+
+            ClosePanels();
+            scrapbook.Toggle();
+        }
 
         public void ClosePanels()
         {
+            if (scrapbook != null)
+                scrapbook.Close();
             settingsPanel.SetActive(false);
             helpPanel.SetActive(false);
             if (journalPanel != null)
