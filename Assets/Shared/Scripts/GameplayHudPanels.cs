@@ -42,6 +42,9 @@ namespace Distorted.SystemUI
 
         private void Update()
         {
+            if (GetComponent<GameplayHudPause>().IsGameOver)
+                return;
+
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 if (BlocksGameplay)
@@ -51,6 +54,9 @@ namespace Distorted.SystemUI
                 return;
             }
             if (mainMenuMode)
+                return;
+
+            if (Time.timeScale == 0f)
                 return;
 
             if (Input.GetKeyDown(KeyCode.Tab))
