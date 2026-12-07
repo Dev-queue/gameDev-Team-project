@@ -9,6 +9,7 @@ namespace Levels.Level4
         public GameObject panel;
         public RectTransform track, marker, perfect;
         public TMP_Text label;
+        [SerializeField] private GameObject disruptionArtwork;
         [Range(0f, 1f)] public float zoneStart = .72f, zoneEnd = .9f;
         [Range(0f, .2f)] public float zoneEdgePadding = .08f;
         public float mashInterval = .32f, breakSeconds = .85f;
@@ -54,6 +55,7 @@ namespace Levels.Level4
 
             perfect.anchorMin = new Vector2(activeZoneStart, 0f);
             perfect.anchorMax = new Vector2(activeZoneEnd, 1f);
+            if (disruptionArtwork) disruptionArtwork.SetActive(false);
             label.text = "Get ready";
             Position(0f);
         }
@@ -63,6 +65,7 @@ namespace Levels.Level4
             started = Time.time;
             duration = seconds;
             running = true;
+            if (disruptionArtwork) disruptionArtwork.SetActive(false);
             label.text = "SPACE  Reflect";
             Position(0f);
         }
@@ -73,6 +76,7 @@ namespace Levels.Level4
             if (brokenUntil > 0f)
             {
                 brokenUntil = 0f;
+                if (disruptionArtwork) disruptionArtwork.SetActive(false);
                 if (!running) label.text = "Get ready";
             }
 
@@ -96,6 +100,7 @@ namespace Levels.Level4
                 bool interrupted = running;
                 running = false;
                 label.text = "Mirror disrupted";
+                if (disruptionArtwork) disruptionArtwork.SetActive(true);
                 if (interrupted) Resolved?.Invoke(false);
                 return;
             }
@@ -111,6 +116,7 @@ namespace Levels.Level4
         {
             running = false;
             brokenUntil = 0f;
+            if (disruptionArtwork) disruptionArtwork.SetActive(false);
             panel.SetActive(false);
             enabled = false;
         }

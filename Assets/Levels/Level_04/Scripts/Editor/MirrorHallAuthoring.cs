@@ -91,13 +91,10 @@ namespace Levels.Level4
                     float offset = (j - 2f) * .42f;
                     Visual(mirror, "Pane " + j, new Vector2(offset, 0), new Vector2(.4f, 3.12f), new Color(.22f, .23f, .33f), -2);
                 }
-                var glint = Visual(anchor, "Light glint", new Vector2(.73f, .94f), new Vector2(.075f, .34f), new Color(.98f, .89f, 1f), 6);
-                glint.transform.localRotation = Quaternion.Euler(0, 0, -27);
-                glint.gameObject.SetActive(false);
                 var anim = anchor.gameObject.AddComponent<Animator>();
                 anim.runtimeAnimatorController = mirrorController;
                 slots[i] = anchor.gameObject.AddComponent<MirrorSlot>();
-                Set(slots[i], "glint", glint.gameObject, "animator", anim);
+                Set(slots[i], "animator", anim);
             }
             var exit = Child(room.transform, "Level 5 (Empty Trigger)", new Vector2(34.5f, 1.5f));
             Box(exit, new Vector2(1.2f, 5f)).isTrigger = true;
@@ -177,6 +174,7 @@ namespace Levels.Level4
             Set(copies, "slots", slots, "copyPrefab", enemy);
             var qte = fight.AddComponent<QTEBar>();
             Set(qte, "panel", panel.gameObject, "track", track, "marker", cursor, "perfect", zone, "label", caption);
+            StyleQte(qte);
             qte.enabled = false;
             var shot = Visual(fight.transform, "Placeholder Dark Projectile", Vector2.zero, new Vector2(.22f, .15f), new Color(.95f, .57f, 1f), 9);
             shot.enabled = false;
@@ -354,6 +352,51 @@ namespace Levels.Level4
             var cross = t.gameObject.AddComponent<BoxCollider2D>();
             cross.size = size;
             return cross;
+        }
+
+        internal static void StyleQte(QTEBar bar)
+        {
+            var sprites = AssetDatabase.LoadAllAssetsAtPath(Root + "Art/Level04UI/QTE.png")
+                .OfType<Sprite>().ToDictionary(sprite => sprite.name);
+            var panel = (RectTransform)bar.panel.transform;
+            panel.anchorMin = panel.anchorMax = new Vector2(.5f, 0f);
+            panel.pivot = new Vector2(.5f, .5f);
+            panel.sizeDelta = new Vector2(724f, 137f);
+            panel.anchoredPosition = new Vector2(0f, 197f);
+            SetQteImage(panel.GetComponent<Image>(), sprites["QTE Frame"]);
+
+            bar.track.anchorMin = bar.track.anchorMax = new Vector2(.5f, .5f);
+            bar.track.anchoredPosition = new Vector2(0f, -4f);
+            bar.track.sizeDelta = new Vector2(574f, 39f);
+            if (bar.track.TryGetComponent(out Image oldTrack)) oldTrack.enabled = false;
+
+            bar.perfect.offsetMin = Vector2.zero;
+            bar.perfect.offsetMax = Vector2.zero;
+            SetQteImage(bar.perfect.GetComponent<Image>(), sprites["QTE Perfect Zone"]);
+            bar.marker.anchoredPosition = Vector2.zero;
+            bar.marker.sizeDelta = new Vector2(16f, 63f);
+            SetQteImage(bar.marker.GetComponent<Image>(), sprites["QTE Shard"]);
+
+            var crack = bar.track.Find("Disruption Artwork") as RectTransform;
+            if (!crack) crack = UI(bar.track, "Disruption Artwork", new Vector2(552f, 55f), Vector2.zero);
+            if (!crack.TryGetComponent(out Image crackImage)) crackImage = crack.gameObject.AddComponent<Image>();
+            SetQteImage(crackImage, sprites["QTE Disruption"]);
+            crack.SetSiblingIndex(1);
+            crack.gameObject.SetActive(false);
+            Set(bar, "disruptionArtwork", crack.gameObject);
+
+            bar.label.rectTransform.anchoredPosition = new Vector2(0f, 85f);
+            bar.label.fontSize = 28f;
+            bar.label.color = new Color(.99f, .88f, .70f);
+        }
+
+        private static void SetQteImage(Image image, Sprite sprite)
+        {
+            image.sprite = sprite;
+            image.color = Color.white;
+            image.type = UnityEngine.UI.Image.Type.Simple;
+            image.preserveAspect = false;
+            image.raycastTarget = false;
         }
 
         private static RectTransform UI(Transform parent, string name, Vector2 size, Vector2 offset)

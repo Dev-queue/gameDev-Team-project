@@ -7,7 +7,7 @@ namespace Levels.Level4
     {
         public Rigidbody2D body;
         public HeavyStatue statue;
-        public float walkSpeed = 5.5f, pushSpeed = 2.4f, jumpSpeed = 7f;
+        public float walkSpeed = 5.5f, pushSpeed = 4.4f, jumpSpeed = 7f;
         private readonly RaycastHit2D[] hits = new RaycastHit2D[8];
         private readonly MiraMovement states = new MiraMovement();
         [Range(.8f, 1.5f)] public float playerSize = 1.25f;

@@ -35,6 +35,7 @@ namespace Levels.Level4
 
         private void CheckDoor()
         {
+            if (animator) animator.SetBool("FirstFilled", first && first.IsFilled);
             if (Opening || !first || !second || !first.IsFilled || !second.IsFilled) return;
             Opening = true;
             opensAt = Time.time+openingTime;

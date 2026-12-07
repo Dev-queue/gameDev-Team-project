@@ -1,5 +1,4 @@
 using UnityEngine;
-using TMPro;
 
 namespace Levels.Level4
 {
@@ -7,8 +6,6 @@ namespace Levels.Level4
     {
         public MiraController mira;
         public SpriteRenderer source, ghost, glimpse;
-        public TMP_Text whisper;
-        [TextArea] public string denial;
         public float lag = .18f;
         public float linger = 1.4f;
         private Vector2 sample;
@@ -20,7 +17,6 @@ namespace Levels.Level4
             until = Time.time + linger;
             nextSample = Time.time + lag;
             sample = mira.Body.position;
-            if (whisper) whisper.text = denial;
         }
 
         private void LateUpdate()
@@ -28,7 +24,6 @@ namespace Levels.Level4
             bool visible = mira && Time.time < until;
             if (ghost) ghost.enabled = visible;
             if (glimpse) glimpse.enabled = visible;
-            if (whisper) whisper.enabled = visible;
             if (!visible || !ghost || !source) return;
             if (Time.time >= nextSample)
             {
@@ -46,7 +41,6 @@ namespace Levels.Level4
             until = 0f;
             if (ghost) ghost.enabled = false;
             if (glimpse) glimpse.enabled = false;
-            if (whisper) whisper.enabled = false;
             enabled = false;
         }
     }

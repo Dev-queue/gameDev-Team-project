@@ -34,7 +34,14 @@ namespace Levels.Level4
             activatedOutOfRange = range && target && !range.Sample(target.position);
         }
 
-        public void Retire() => retired = true;
+        public void Retire()
+        {
+            retired = true;
+            if (!cabinet) return;
+            cabinet.ResetTrigger("Open");
+            cabinet.ResetTrigger("Snap");
+            cabinet.SetTrigger("Collected");
+        }
 
         private void LateUpdate()
         {
@@ -62,6 +69,7 @@ namespace Levels.Level4
         {
             bool frozen = watch && watch.Frozen;
             if (clocks) clocks.SetBool("Frozen", frozen);
+            if (cabinet) cabinet.SetBool("Frozen", !retired && FreezeHoldsCabinetOpen);
             if (retired || (loop && loop.LoopCount < 1)) return;
 
             bool playerInRange = range && target && range.Sample(target.position);

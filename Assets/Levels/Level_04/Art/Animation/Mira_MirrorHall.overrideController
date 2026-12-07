@@ -1,0 +1,13 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Mira_MirrorHall
+  m_Controller: {fileID: 9100000, guid: 5d7c6e565726e9f4e832594bcdcb051b, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: b5e9efcd0bebc0f449b894c4c0d9dce3, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e61715138b62dd347930e1b738e9a911, type: 2}

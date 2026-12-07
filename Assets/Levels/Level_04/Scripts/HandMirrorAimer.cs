@@ -27,7 +27,7 @@ namespace Levels.Level4
         public void Identify(int realIndex)
         {
             real = realIndex;
-            RefreshGlint();
+            RefreshReticle();
         }
 
         private void Update()
@@ -47,11 +47,11 @@ namespace Levels.Level4
             lastMouse = mouse;
             if (selected == previousSelection) return;
 
-            RefreshGlint();
+            RefreshReticle();
             SelectionChanged?.Invoke();
         }
 
-        private void RefreshGlint()
+        private void RefreshReticle()
         {
             if (slots == null) return;
             if (reticle)
@@ -66,16 +66,11 @@ namespace Levels.Level4
                     else pointer.color = Color.white;
                 }
             }
-
-            for (int i = 0; i < slots.Length; i++)
-                slots[i].ShowGlint(i == real);
         }
 
         public void End()
         {
             if (slots == null) return;
-            for (int i = 0; i < slots.Length; i++)
-                slots[i].ShowGlint(false);
             if (reticle) reticle.gameObject.SetActive(false);
             slots = null;
         }

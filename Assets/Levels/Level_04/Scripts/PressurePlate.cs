@@ -13,10 +13,12 @@ namespace Levels.Level4
         public event Action<bool> Changed;
         public event Action ReleasedByMira;
         private bool miraWasOnPlate;
+        private Animator plateAnimator;
         public bool StatueHolding => statue && statue.LockedPlate == this && statue.Body && statue.Body.gameObject.activeInHierarchy;
 
         private void Awake()
         {
+            plateAnimator = GetComponent<Animator>();
             if (!transform.parent) return;
             Vector3 local = transform.localPosition;
             local.x = OriginalRoomX;
@@ -41,6 +43,7 @@ namespace Levels.Level4
             bool held = StatueHolding || miraOnPlate;
             if (held == Held) return;
             Held = held;
+            if (plateAnimator) plateAnimator.SetBool("Held", Held);
             Changed?.Invoke(held);
             if (!held && releasedByMira) ReleasedByMira?.Invoke();
         }
@@ -50,6 +53,7 @@ namespace Levels.Level4
             miraWasOnPlate = false;
             if (!Held) return;
             Held = false;
+            if (plateAnimator) plateAnimator.SetBool("Held", Held);
             Changed?.Invoke(false);
         }
 

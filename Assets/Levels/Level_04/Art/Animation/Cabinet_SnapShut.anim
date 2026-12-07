@@ -14,36 +14,22 @@ AnimationClip:
   m_RotationCurves: []
   m_CompressedRotationCurves: []
   m_EulerCurves: []
-  m_PositionCurves:
-  - curve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: {x: 0, y: 1.25, z: 0}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: -11.363636, z: 0}
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: {x: 0.33333334, y: 0, z: 0.33333334}
-        outWeight: {x: 0.33333334, y: 0, z: 0.33333334}
-      - serializedVersion: 3
-        time: 0.11
-        value: {x: 0, y: 0, z: 0}
-        inSlope: {x: 0, y: -11.363636, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: {x: 0.33333334, y: 0, z: 0.33333334}
-        outWeight: {x: 0.33333334, y: 0, z: 0.33333334}
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    path: Shutter
+  m_PositionCurves: []
   m_ScaleCurves: []
   m_FloatCurves: []
-  m_PPtrCurves: []
-  m_SampleRate: 12
+  m_PPtrCurves:
+  - curve:
+    - time: 0
+      value: {fileID: -3748281853677865453, guid: d8b0e727053dcb34a8dfc83a1e5c19c7, type: 3}
+    - time: 0.07
+      value: {fileID: 7262561480318344354, guid: d8b0e727053dcb34a8dfc83a1e5c19c7, type: 3}
+    - time: 0.14
+      value: {fileID: 7262561480318344354, guid: d8b0e727053dcb34a8dfc83a1e5c19c7, type: 3}
+    attribute: m_Sprite
+    path: Cabinet Artwork
+    classID: 212
+    script: {fileID: 0}
+  m_SampleRate: 30
   m_WrapMode: 0
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -51,19 +37,22 @@ AnimationClip:
   m_ClipBindingConstant:
     genericBindings:
     - serializedVersion: 2
-      path: 1273017961
-      attribute: 1
+      path: 2101928993
+      attribute: 0
       script: {fileID: 0}
-      typeID: 4
-      customType: 0
-      isPPtrCurve: 0
-    pptrCurveMapping: []
+      typeID: 212
+      customType: 23
+      isPPtrCurve: 1
+    pptrCurveMapping:
+    - {fileID: -3748281853677865453, guid: d8b0e727053dcb34a8dfc83a1e5c19c7, type: 3}
+    - {fileID: 7262561480318344354, guid: d8b0e727053dcb34a8dfc83a1e5c19c7, type: 3}
+    - {fileID: 7262561480318344354, guid: d8b0e727053dcb34a8dfc83a1e5c19c7, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.11
+    m_StopTime: 0.17333333
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0

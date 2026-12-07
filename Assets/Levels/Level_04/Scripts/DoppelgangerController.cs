@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 namespace Levels.Level4
 {
@@ -16,6 +17,8 @@ namespace Levels.Level4
         public Transform mira;
         public TMP_Text objective;
         public GameObject endTrigger;
+        [SerializeField] private Image bossHeartStrip;
+        [SerializeField] private Sprite[] bossHeartStates;
         public float[] telegraph = { 1.65f, 1.2f, .85f }, flight = { 1.65f, 1.27f, 1f };
         [Min(1)] public int roundsToWin = 10;
 
@@ -55,6 +58,8 @@ namespace Levels.Level4
             aim.Begin(copies.Slots);
             aim.Identify(real);
             bar.Show();
+            if (bossHeartStrip) bossHeartStrip.gameObject.SetActive(true);
+            RefreshBossHearts();
             ShowRound();
             Schedule(Phase.Intro, 1.8f);
         }
@@ -91,8 +96,8 @@ namespace Levels.Level4
                     break;
                 case Phase.Reflection:
                     projectile.Hide();
-                    copies.Signal("Hit");
                     hits++;
+                    RefreshBossHearts();
                     if (hits >= roundsToWin)
                     {
                         aim.End();
@@ -122,6 +127,14 @@ namespace Levels.Level4
             }
         }
 
+        private void RefreshBossHearts()
+        {
+            if (!bossHeartStrip || bossHeartStates == null || bossHeartStates.Length < 4) return;
+            int total = Mathf.Max(1, roundsToWin);
+            int remaining = Mathf.CeilToInt(3f * Mathf.Max(0, total - hits) / total);
+            bossHeartStrip.sprite = bossHeartStates[remaining];
+        }
+
         private float RoundTiming(float[] timings, float fallback)
         {
             if (timings == null || timings.Length == 0) return fallback;
@@ -143,6 +156,7 @@ namespace Levels.Level4
             if (phase != Phase.Flight) return;
             if (perfect && aim.AimedAtReal)
             {
+                if (miraFacing && miraFacing.animator) miraFacing.animator.SetTrigger("Reflect");
                 projectile.Begin(mira.position, copies.Position + Vector3.up * .7f);
                 Schedule(Phase.Reflection, .25f);
                 return;

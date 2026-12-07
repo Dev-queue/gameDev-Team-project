@@ -16,13 +16,14 @@ namespace Levels.Level4
         public RectTransform marker, canvas;
         public Camera worldCamera;
         public Button help;
+        [SerializeField] private Button nextHint, closeHint;
         public bool showHints;
         public Font hudFont;
         private TMP_FontAsset sdfFont;
         private bool ownsSdfFont;
         private TMP_Text objectiveText, promptText, cooldownText, hintText;
         private int hintStep;
-        private float hintUntil, echoHintUntil;
+        private float echoHintUntil;
         private const string CageHint = "Echo: What else could you leave on the plate to hold it down?";
         private string lastObjective;
 
@@ -116,6 +117,8 @@ namespace Levels.Level4
             if (inventory) inventory.Changed += RefreshItems;
             if (interactor) interactor.TargetChanged += RefreshPrompt;
             if (showHints && help) help.onClick.AddListener(RequestHint);
+            if (nextHint) nextHint.onClick.AddListener(RequestHint);
+            if (closeHint) closeHint.onClick.AddListener(CloseHint);
             RefreshObjective();
             RefreshItems();
             if (interactor) RefreshPrompt(interactor.Target);
@@ -132,6 +135,8 @@ namespace Levels.Level4
             if (inventory) inventory.Changed -= RefreshItems;
             if (interactor) interactor.TargetChanged -= RefreshPrompt;
             if (help) help.onClick.RemoveListener(RequestHint);
+            if (nextHint) nextHint.onClick.RemoveListener(RequestHint);
+            if (closeHint) closeHint.onClick.RemoveListener(CloseHint);
         }
 
         private void Update()
@@ -146,9 +151,13 @@ namespace Levels.Level4
         public void RequestHint()
         {
             if (!showHints || !level || !level.HintTarget) return;
-            if (hintStep == 0) hintStep = 1;
-            else hintStep = 2;
-            hintUntil = Time.time + 5f;
+            hintStep = hintStep == 0 ? 1 : 2;
+        }
+
+        private void CloseHint()
+        {
+            hintStep = 0;
+            echoHintUntil = 0f;
         }
 
         private void RefreshObjective()
@@ -158,9 +167,7 @@ namespace Levels.Level4
             if (lastObjective != value)
             {
                 lastObjective = value;
-                hintStep = 0;
-                hintUntil = 0;
-                echoHintUntil = 0;
+                CloseHint();
             }
             if (objectiveText) objectiveText.text = value;
         }
@@ -174,8 +181,10 @@ namespace Levels.Level4
 
         private void RefreshPrompt(LevelInteractable target)
         {
+            bool isFragmentPrompt = target is DoorSlot && fragmentPrompt && fragmentPrompt.sprite;
+            if (fragmentPrompt) fragmentPrompt.gameObject.SetActive(isFragmentPrompt);
             if (!prompt || !promptText) return;
-            prompt.transform.parent.gameObject.SetActive(target);
+            prompt.transform.parent.gameObject.SetActive(target && !isFragmentPrompt);
             if (target) promptText.text = target.Prompt;
             else promptText.text = string.Empty;
         }
@@ -202,7 +211,9 @@ namespace Levels.Level4
 
         private void UpdateHint()
         {
-            bool highlighting = hintStep == 1 && Time.time < hintUntil && level && level.HintTarget;
+            bool echoSpeaking = Time.time < echoHintUntil;
+            bool manualHint = showHints && hintStep > 0 && level;
+            bool highlighting = manualHint && hintStep == 1 && !echoSpeaking && level.HintTarget;
             if (marker)
             {
                 bool visible = false;
@@ -219,11 +230,13 @@ namespace Levels.Level4
             }
             if (hint)
             {
-                bool echoSpeaking = Time.time < echoHintUntil;
-                bool instruction = showHints && hintStep == 2 && Time.time < hintUntil && level;
-                hint.transform.parent.gameObject.SetActive(echoSpeaking || instruction);
-                if (hintText && (echoSpeaking || instruction))
-                    hintText.text = echoSpeaking ? CageHint : level.Objective;
+                hint.transform.parent.gameObject.SetActive(echoSpeaking || manualHint);
+                if (nextHint) nextHint.gameObject.SetActive(manualHint && hintStep == 1 && !echoSpeaking);
+                if (hintText && (echoSpeaking || manualHint))
+                {
+                    if (echoSpeaking) hintText.text = CageHint;
+                    else hintText.text = hintStep == 1 ? "Follow the marker to your next objective." : level.Objective;
+                }
             }
         }
     }
