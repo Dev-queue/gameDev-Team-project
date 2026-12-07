@@ -9,56 +9,19 @@ namespace Distorted.SystemUI
         [SerializeField] private GameplayHudPanels settings;
         [SerializeField] private bool opensSettings;
         [SerializeField] private string sceneToOpen;
-        private SpriteRenderer sprite;
-        private GameplayUiAudio menuAudio;
-        private Camera menuCamera;
-        private bool pressed;
-
-        private void Awake()
+        public void Click()
         {
-            sprite = GetComponent<SpriteRenderer>();
-            menuCamera = Camera.main;
-            if (menuCamera != null)
-                menuCamera.TryGetComponent(out menuAudio);
-        }
-
-        private void Update()
-        {
-            if (settings == null || menuCamera == null || settings.BlocksGameplay)
-            {
-                pressed = false;
+            if (settings == null || settings.BlocksGameplay)
                 return;
-            }
 
-            if (Input.GetMouseButtonDown(0))
-                pressed = IsPointerOverButton();
+            Camera camera = Camera.main;
+            if (camera != null && camera.TryGetComponent(out GameplayUiAudio audio))
+                audio.PlayClick();
 
-            if (Input.GetMouseButtonUp(0))
-            {
-                if (pressed && IsPointerOverButton())
-                {
-                    if (menuAudio != null)
-                        menuAudio.PlayClick();
-                    if (opensSettings)
-                        settings.ToggleSettings();
-                    else if (!string.IsNullOrEmpty(sceneToOpen))
-                        SceneManager.LoadScene(sceneToOpen);
-                }
-                pressed = false;
-            }
-        }
-
-        private bool IsPointerOverButton()
-        {
-            Ray ray = menuCamera.ScreenPointToRay(Input.mousePosition);
-            Plane plane = new Plane(transform.forward, transform.position);
-            if (!plane.Raycast(ray, out float distance))
-                return false;
-
-            Vector3 point = ray.GetPoint(distance);
-            Bounds bounds = sprite.bounds;
-            point.z = bounds.center.z;
-            return bounds.Contains(point);
+            if (opensSettings)
+                settings.ToggleSettings();
+            else if (!string.IsNullOrEmpty(sceneToOpen))
+                SceneManager.LoadScene(sceneToOpen);
         }
     }
 }

@@ -7,21 +7,12 @@ namespace Distorted.SystemUI
     {
         [SerializeField] private AudioClip backgroundMusic;
         [SerializeField] private AudioClip buttonClick;
-        private AudioSource musicSource;
-        private AudioSource effectsSource;
+        [SerializeField] private AudioSource musicSource;
+        [SerializeField] private AudioSource effectsSource;
 
         private void Awake()
         {
-            musicSource = gameObject.AddComponent<AudioSource>();
-            musicSource.playOnAwake = false;
-            musicSource.loop = true;
-            musicSource.volume = 0.35f;
             musicSource.clip = backgroundMusic;
-
-            effectsSource = gameObject.AddComponent<AudioSource>();
-            effectsSource.playOnAwake = false;
-            effectsSource.ignoreListenerPause = true;
-            effectsSource.volume = 0.5f;
 
             SetMusic(PlayerPrefs.GetInt("Distorted.Music", 1) == 1);
             SetEffects(PlayerPrefs.GetInt("Distorted.SoundEffects", 1) == 1);
