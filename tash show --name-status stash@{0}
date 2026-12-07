@@ -1,0 +1,16 @@
+warning: in the working copy of 'Level-3-Playground&School/Assets/PlaygroundEnvironment/Equipment/22_Right_Swing_Seat.png.meta', LF will be replaced by CRLF the next time Git touches it
+M	Level-3-Playground&School/Assets/Characters/Mira/Mira.controller
+M	Level-3-Playground&School/Assets/Characters/Mira/Mira_Jump.anim
+M	Level-3-Playground&School/Assets/PlaygroundEnvironment/Equipment/22_Right_Swing_Seat.png.meta
+M	Level-3-Playground&School/Assets/Prefabs/07_Main_Walkable_Ground_Platform.prefab
+D	Level-3-Playground&School/Assets/Scenes/SampleScene.unity
+D	Level-3-Playground&School/Assets/Scenes/SampleScene.unity.meta
+D	Level-3-Playground&School/Assets/Scripts/Playground.meta
+D	Level-3-Playground&School/Assets/Scripts/Playground/PlaygroundCamera.cs
+D	Level-3-Playground&School/Assets/Scripts/Playground/PlaygroundCamera.cs.meta
+D	Level-3-Playground&School/Assets/Scripts/Playground/PlaygroundPlayer.cs
+D	Level-3-Playground&School/Assets/Scripts/Playground/PlaygroundPlayer.cs.meta
+D	Level-3-Playground&School/Assets/Scripts/Playground/PlaygroundRespawnZone.cs
+D	Level-3-Playground&School/Assets/Scripts/Playground/PlaygroundRespawnZone.cs.meta
+M	Level-3-Playground&School/ProjectSettings/EditorBuildSettings.asset
+M	Level-3-Playground&School/ProjectSettings/TagManager.asset
