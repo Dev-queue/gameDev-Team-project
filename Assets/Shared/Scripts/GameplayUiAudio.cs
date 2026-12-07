@@ -47,10 +47,12 @@ namespace Distorted.SystemUI
 
         private void PlayToggleClick(bool value) => PlayClick();
 
-        public void PlayClick()
+        public void PlayClick() => PlayEffect(buttonClick);
+
+        public void PlayEffect(AudioClip clip)
         {
-            if (buttonClick != null && !effectsSource.mute)
-                effectsSource.PlayOneShot(buttonClick);
+            if (clip != null && effectsSource != null && !effectsSource.mute)
+                effectsSource.PlayOneShot(clip);
         }
     }
 }
