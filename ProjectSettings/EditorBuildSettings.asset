@@ -14,4 +14,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 2cda990e2423bbf4892e6590ba056729
+  - enabled: 1
+    path: Assets/Levels/Level_05/Scenes/Level05_Reception.unity
+    guid: dd636678044454c47b5b659ddeef2c09
+  - enabled: 1
+    path: Assets/Levels/Level_05/Scenes/Level05_Ward.unity
+    guid: 3bcb7eb7111acff419efacb3aeefbe3a
   m_configObjects: {}
