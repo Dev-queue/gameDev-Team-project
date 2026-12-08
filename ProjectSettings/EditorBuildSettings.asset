@@ -14,4 +14,16 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 2cda990e2423bbf4892e6590ba056729
+  - enabled: 1
+    path: Assets/Levels/Level_06/Scenes/DistortedBedroom.unity
+    guid: f975ba355c01e194fab91cad847f9b3f
+  - enabled: 1
+    path: Assets/Levels/Level_06/Scenes/HouseOfMemories.unity
+    guid: 9b73bebf941396448a3d7a69e91f89be
+  - enabled: 1
+    path: Assets/Levels/Level_06/Scenes/AccidentStreet.unity
+    guid: 1769d0f8fda277c42a9d9c772a0eab14
+  - enabled: 1
+    path: Assets/Levels/Level_06/Scenes/WhiteRoom.unity
+    guid: a9a652830ccbf5d47ba05fd6d3c0d669
   m_configObjects: {}
