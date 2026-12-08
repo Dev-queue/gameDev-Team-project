@@ -1,0 +1,915 @@
+fileFormatVersion: 2
+guid: 49116050bf54ec54dac20d0584d3d507
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Mira_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1295.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46801575b59c9154cbe8453c8cd7d37a
+      internalID: -1640196485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_1
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 1295.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8718529ad76343a47aab751ed8752d65
+      internalID: 1491748803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_2
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 1295.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba4c1becef6c5584abef9b2efbc83590
+      internalID: 1402672964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_3
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 1295.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5819ba22f1aa6949af646c824924b9f
+      internalID: -1870825609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_4
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 1295.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 741ee64a2a75b284893143f58deefb12
+      internalID: 1107703809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_5
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 1295.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff0431623533e224bba060d0cacd954e
+      internalID: 148917363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1036.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a0e3b762b23b1e48a0f6eb6b939aa8f
+      internalID: -1035188600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_7
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 1036.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a4ed5a3da6c489488b5569f5ef08db3
+      internalID: -5856395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_8
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 1036.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b2dc2e24f8e24848b593038ac0603d9
+      internalID: 1161616086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_9
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 1036.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b80c94b02486d9346bc401933e96467d
+      internalID: 1658926768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_10
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 1036.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef85e52886e1bbd498bec3f0713cbe67
+      internalID: -1406820572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_11
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 1036.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecff9b8a6688db24a912ced2a99f3630
+      internalID: -1581852584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 777.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c140ea8cdceb87949976698b25e16236
+      internalID: 2003125238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_13
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 777.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86b13828b9443d549aee191aa2592989
+      internalID: -1018178772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_14
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 777.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 180bf441acee26142a8907f6443c8856
+      internalID: -411363039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_15
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 777.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1dccd6037dced243832e264b7a33768
+      internalID: -2116066387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_16
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 777.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49d216368eced1f4a807d3f13c9c6bfd
+      internalID: -1543081027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_17
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 777.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64c192d4096a43b47a34d6ab8299fa52
+      internalID: 1772095237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 518.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fe595c55b217a04fb6001e5c27fc2ab
+      internalID: 1319717677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_19
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 518.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f660925b2c803e946a60a7407430a065
+      internalID: -1448241400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_20
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 518.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d1d3475154494d4badba92420208022
+      internalID: 610045473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_21
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 518.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f35ba52fb5010646ace3faaa637510c
+      internalID: -1579310450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_22
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 518.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38d69b92eaff2e24e8df512d442ea7b1
+      internalID: 136055163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_23
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 518.8334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76112f176289cec40b5126722a0ee6e2
+      internalID: 1856356631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 259.83334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d21f6db2ea5658441a3f2df18bc57fe4
+      internalID: -1696701974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_25
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 259.83334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18cc435e7d9aaf544b226977315ef281
+      internalID: 1201824637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_26
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 259.83334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03870742a5ffd074dadd38a7ec681bc5
+      internalID: 970464781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_27
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 259.83334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c489ed7ff63b934da4f9a3f17018c2f
+      internalID: -176191157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_28
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 259.83334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b0ab856791b13848be1043e7866dfe3
+      internalID: 3006285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_29
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 259.83334
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a27661c0fed7e1448a6aafb8cb048c8
+      internalID: 407041734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0.8333435
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f293b96f28492749919da34883b76a9
+      internalID: -1988474026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_31
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 0.8333435
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a5e271e666df0c48817ee28acf6a12f
+      internalID: 907667831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_32
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0.8333435
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10177c2f8a82a7f4d97e605b2443b7f3
+      internalID: 384647822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_33
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 0.8333435
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 491903d76e2a9e945b7e52b565fde0cf
+      internalID: -334948907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_34
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0.8333435
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c914dcbdfa01e1841af061f15eabcb97
+      internalID: -1878438805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mira_35
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 0.8333435
+        width: 168.66667
+        height: 259.16666
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57e6d8b8aa7239345a3737ada95c1710
+      internalID: 451027048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Mira_7: -5856395
+      Mira_29: 407041734
+      Mira_33: -334948907
+      Mira_1: 1491748803
+      Mira_6: -1035188600
+      Mira_13: -1018178772
+      Mira_9: 1658926768
+      Mira_20: 610045473
+      Mira_0: -1640196485
+      Mira_17: 1772095237
+      Mira_32: 384647822
+      Mira_3: -1870825609
+      Mira_24: -1696701974
+      Mira_27: -176191157
+      Mira_11: -1581852584
+      Mira_14: -411363039
+      Mira_15: -2116066387
+      Mira_26: 970464781
+      Mira_34: -1878438805
+      Mira_28: 3006285
+      Mira_30: -1988474026
+      Mira_19: -1448241400
+      Mira_21: -1579310450
+      Mira_8: 1161616086
+      Mira_2: 1402672964
+      Mira_10: -1406820572
+      Mira_12: 2003125238
+      Mira_22: 136055163
+      Mira_35: 451027048
+      Mira_31: 907667831
+      Mira_5: 148917363
+      Mira_18: 1319717677
+      Mira_16: -1543081027
+      Mira_4: 1107703809
+      Mira_25: 1201824637
+      Mira_23: 1856356631
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

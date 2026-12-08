@@ -1,0 +1,915 @@
+fileFormatVersion: 2
+guid: 0efb5d4ed8b56fc4e87d880cc84ed760
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: The Patient_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1151.6666
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba242edf142009543a59041223d85c0b
+      internalID: 1854431491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_1
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 1151.6666
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb59b79ebdeaab24ab007fa68a69e8fe
+      internalID: -363368145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_2
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 1151.6666
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96e2694435715e744bbd50ad11b85fb8
+      internalID: 569465123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_3
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 1151.6666
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9cb13e37e38477498c621c43fbf899e
+      internalID: -191632402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_4
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 1151.6666
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c40e1de9855886c48ab8eba54e7433c9
+      internalID: -773697144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_5
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 1151.6666
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ba0b205e39b8f74aa5104b1b14c3bbd
+      internalID: 2085092739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 921.6667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25e97758895289244b2368e680d9b01a
+      internalID: 1256122798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_7
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 921.6667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b3d9946206432f4c9a98fbd8c6ce13a
+      internalID: -55498147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_8
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 921.6667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59672645a7b9c6742b2c282b6c164833
+      internalID: -215014145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_9
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 921.6667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cf4a20a24f59c54e8e72fba3fb4503d
+      internalID: -1797378313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_10
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 921.6667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3799ca5144d36d7409dce9790ef2322a
+      internalID: -53542949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_11
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 921.6667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64b8e6231733e134ba6ce45b9b0957e8
+      internalID: -805097663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 691.6667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f4d84db30115e449a03cfdcc970429c
+      internalID: -1412574827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_13
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 691.6667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e07c23daced34f04ea1938e17f034829
+      internalID: 2097286907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_14
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 691.6667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b2f83b1b28a9094cb9a1843cc23f876
+      internalID: -388782706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_15
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 691.6667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10a7d41a75e1212448f66d1dfd679a80
+      internalID: 2045033025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_16
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 691.6667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e79be876255809043a46a02b99d23783
+      internalID: -1512452542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_17
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 691.6667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7baaa72c11433034eb9ac4599197671c
+      internalID: 31447461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 461.6667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a0df070f8ab5c046918776d135b83cd
+      internalID: -15717051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_19
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 461.6667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 923e163825a013a4096b8ba8d82ead1f
+      internalID: 43687298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_20
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 461.6667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72f0167231c50b242aa9ee43478df3f4
+      internalID: 661253270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_21
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 461.6667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b27ec5111c707c449a2b4e880273e0f0
+      internalID: 1015201939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_22
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 461.6667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8e050dbebb7aa240806d366a9edbd8c
+      internalID: -229190138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_23
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 461.6667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d51324eda5ca0bd45ac25338d4e83747
+      internalID: -871589641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 231.66667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c223e7cd5731f1148ab30d8c632fc942
+      internalID: 1948164687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_25
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 231.66667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce07365104115224784c70868a918dc2
+      internalID: -2118137433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_26
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 231.66667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dccca97998b4a7429475ab15fc34df8
+      internalID: 1036161716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_27
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 231.66667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 058e2a7caf6848a41b9a2933298babfe
+      internalID: 68989221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_28
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 231.66667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e199c6ae72d693b47b6fb1d75a159f11
+      internalID: 1297206519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_29
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 231.66667
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bbd71caa85f1c64e8ddacb944ad87ef
+      internalID: -993212612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1.6666718
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfebd3a523435d24a8d1f0d023619c36
+      internalID: 1518323022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_31
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 1.6666718
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86d7c4ee2d68acb4da0212ab9bac25f3
+      internalID: -2138874806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_32
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 1.6666718
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f8df69b29a43a449a6a77da83cc8bde
+      internalID: 2035532228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_33
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 1.6666718
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32432d40c68925543b9117357f46f198
+      internalID: 1467877531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_34
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 1.6666718
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b75e95bf5b0f994aa463b59257c8390
+      internalID: 917672423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient_35
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 1.6666718
+        width: 189.66667
+        height: 230.33333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53cb54da07bc5324da112a26d903edcd
+      internalID: -1427433347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      The Patient_6: 1256122798
+      The Patient_13: 2097286907
+      The Patient_23: -871589641
+      The Patient_10: -53542949
+      The Patient_11: -805097663
+      The Patient_12: -1412574827
+      The Patient_33: 1467877531
+      The Patient_29: -993212612
+      The Patient_15: 2045033025
+      The Patient_19: 43687298
+      The Patient_0: 1854431491
+      The Patient_21: 1015201939
+      The Patient_3: -191632402
+      The Patient_18: -15717051
+      The Patient_35: -1427433347
+      The Patient_27: 68989221
+      The Patient_32: 2035532228
+      The Patient_34: 917672423
+      The Patient_28: 1297206519
+      The Patient_2: 569465123
+      The Patient_16: -1512452542
+      The Patient_20: 661253270
+      The Patient_30: 1518323022
+      The Patient_31: -2138874806
+      The Patient_4: -773697144
+      The Patient_24: 1948164687
+      The Patient_1: -363368145
+      The Patient_7: -55498147
+      The Patient_17: 31447461
+      The Patient_9: -1797378313
+      The Patient_26: 1036161716
+      The Patient_8: -215014145
+      The Patient_25: -2118137433
+      The Patient_5: 2085092739
+      The Patient_14: -388782706
+      The Patient_22: -229190138
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

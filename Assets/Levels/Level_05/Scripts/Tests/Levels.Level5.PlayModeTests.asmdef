@@ -1,0 +1,10 @@
+{
+  "name": "Levels.Level5.PlayModeTests",
+  "references": [
+    "Unity.TextMeshPro",
+    "Unity.ugui"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}
