@@ -62,8 +62,7 @@ namespace Levels.Level4
                     pointer.size = new Vector2(.62f, .14f);
                     pointer.sortingLayerName = "UI";
                     pointer.sortingOrder = 5;
-                    if (AimedAtReal) pointer.color = new Color(.42f, 1f, .55f);
-                    else pointer.color = Color.white;
+                    pointer.color = AimedAtReal ? new Color(.42f, 1f, .55f) : Color.white;
                 }
             }
         }

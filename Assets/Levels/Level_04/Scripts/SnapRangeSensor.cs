@@ -13,8 +13,7 @@ namespace Levels.Level4
         public bool Sample(Vector2 target)
         {
             var offset = target - (Vector2)transform.position;
-            float horizontalRange = enterRange;
-            if (Inside) horizontalRange = Mathf.Max(exitRange, enterRange);
+            float horizontalRange = Inside ? Mathf.Max(exitRange, enterRange) : enterRange;
             Inside = Mathf.Abs(offset.x) <= horizontalRange
                 && Mathf.Abs(offset.y) <= verticalRange;
             return Inside;

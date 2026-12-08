@@ -9,23 +9,14 @@ namespace Levels.Level4
         public HeavyStatue statue;
         public float walkSpeed = 5.5f, pushSpeed = 4.4f, jumpSpeed = 7f;
         private readonly RaycastHit2D[] hits = new RaycastHit2D[8];
-        private readonly MiraMovement states = new MiraMovement();
         [Range(.8f, 1.5f)] public float playerSize = 1.25f;
         private float axis;
         private bool jump;
         private bool statuePushPlaying;
         private Transform walkTarget;
         public Rigidbody2D Body => body;
-        public MiraState State => states.Current;
-        public float Horizontal
-        {
-            get
-            {
-                if (body) return body.velocity.x;
-                return 0f;
-            }
-        }
-        public event Action<MiraState,float> MotionChanged;
+        public float Horizontal => body ? body.velocity.x : 0f;
+        public event Action<bool, bool, float> MotionChanged;
 
         public float PlayerSize => Mathf.Clamp(playerSize, .8f, 1.5f);
         public float GroundClearance => .57f * PlayerSize + .02f;
@@ -78,16 +69,16 @@ namespace Levels.Level4
                 if (Mathf.Abs(distance) > .025f) movement = Mathf.Sign(distance);
             }
             bool jumping = !walkTarget && jump && grounded;
-            var state = states.Select(grounded && !jumping,Mathf.Abs(movement) > .1f,statue && statue.CanPush(body.position,movement,PlayerSize));
-            float speed = state.HorizontalSpeed(walkSpeed,pushSpeed);
+            bool moving = Mathf.Abs(movement) > .1f;
+            bool airborne = !grounded || jumping;
+            bool pushing = !airborne && moving && statue && statue.CanPush(body.position, movement, PlayerSize);
+            float speed = airborne ? walkSpeed : (!moving ? 0f : (pushing ? pushSpeed : walkSpeed));
             if (walkTarget) speed = Mathf.Min(speed, Mathf.Abs(distance) / Time.fixedDeltaTime);
-            float verticalSpeed;
-            if (jumping) verticalSpeed = jumpSpeed;
-            else verticalSpeed = body.velocity.y;
+            float verticalSpeed = jumping ? jumpSpeed : body.velocity.y;
             body.velocity = new Vector2(movement * speed, verticalSpeed);
             jump = false;
-            SetStatuePushAudio(state.Pushing);
-            MotionChanged?.Invoke(state,body.velocity.x);
+            SetStatuePushAudio(pushing);
+            MotionChanged?.Invoke(airborne, pushing, body.velocity.x);
         }
 
         public void Respawn(Vector2 position)

@@ -20,15 +20,14 @@ namespace Levels.Level4
                 controller.MotionChanged -= Apply;
         }
 
-        private void Apply(MiraState state, float horizontal)
+        private void Apply(bool airborne, bool pushing, float horizontal)
         {
             if (animator)
             {
                 animator.SetFloat("Speed", Mathf.Abs(horizontal));
-                animator.SetBool("Airborne", state.Airborne);
-                animator.SetBool("Pushing", state.Pushing);
+                animator.SetBool("Airborne", airborne);
+                animator.SetBool("Pushing", pushing);
             }
-
             if (Mathf.Abs(horizontal) > .1f) Face(horizontal);
         }
 
