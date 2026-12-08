@@ -9,9 +9,15 @@ EditorBuildSettings:
     path: Assets/Shared/Scenes/MainMenu.unity
     guid: ddfb3cccecb4a394496b196d0322fd05
   - enabled: 1
-    path: Assets/Shared/Scenes/SystemPreview.unity
-    guid: 53c8626ca3b50c94d8356047cd69a454
+    path: Assets/Levels/Level_01/Scenes/Level1_TheRoom.unity
+    guid: 49c6f3f52acb43d42a5c5029293b9e62
+  - enabled: 1
+    path: Assets/Levels/Level_01/Scenes/Level1_TheChase.unity
+    guid: d2605d1839f2d0d4e9ca8eb68e0c65a0
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 2cda990e2423bbf4892e6590ba056729
+  - enabled: 1
+    path: Assets/Shared/Scenes/SystemPreview.unity
+    guid: 53c8626ca3b50c94d8356047cd69a454
   m_configObjects: {}
