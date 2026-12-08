@@ -41,3 +41,21 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Background
+    uniqueID: 2047300401
+    locked: 0
+  - name: World
+    uniqueID: 2047300402
+    locked: 0
+  - name: Props
+    uniqueID: 2047300403
+    locked: 0
+  - name: Player
+    uniqueID: 2047300404
+    locked: 0
+  - name: Foreground
+    uniqueID: 2047300405
+    locked: 0
+  - name: UI
+    uniqueID: 2047300406
+    locked: 0

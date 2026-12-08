@@ -1,0 +1,915 @@
+fileFormatVersion: 2
+guid: cac6aa97ea3a76d449074eeac9a8a0ed
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 110
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DoppelgangerFixed_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1360
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcacfb5d90e128560800000000000000
+      internalID: 7314441772392762059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_01
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1360
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5515998567da64170800000000000000
+      internalID: 8162402098459791701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_02
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1360
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78b36161662b94540800000000000000
+      internalID: 4992717813443869575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_03
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1360
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7946b5e7c15bc0240800000000000000
+      internalID: 4759378040207402135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_04
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1360
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 216741ebaa0ea8660800000000000000
+      internalID: 7388965162592794130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_05
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1360
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bcc7209c38509be0800000000000000
+      internalID: -1472580061010342730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1088
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d23c406bf8697b470800000000000000
+      internalID: 8410356373115945773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_07
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1088
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbc6da8e7c126e350800000000000000
+      internalID: 6045556692277357756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_08
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1088
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99b8a99b9f0c8be80800000000000000
+      internalID: -8162562145815721063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_09
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1088
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81b0f02ea0e5636d0800000000000000
+      internalID: -3011115900015277288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1088
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9a4cfc9947304880800000000000000
+      internalID: -8628836096735950181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_11
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1088
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35b4296169635a320800000000000000
+      internalID: 2568519180736416595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 816
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 699bee2b34702d560800000000000000
+      internalID: 7336934730286152086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_13
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 816
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3b4776b594f93750800000000000000
+      internalID: 6285323678820813631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_14
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 816
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c80e20c097d15bc50800000000000000
+      internalID: 6680278028003762316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_15
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 816
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebbc854cc3dcf9910800000000000000
+      internalID: 1846420033121078206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_16
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 816
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 392df13d52e873ff0800000000000000
+      internalID: -56420177211829613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_17
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 816
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 997125922ba90f7b0800000000000000
+      internalID: -5192480280370079847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 544
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbde9d54a00da9d00800000000000000
+      internalID: 980324611446664639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_19
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 544
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e21b5d37770a3460800000000000000
+      internalID: 7222093161153893090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 544
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab21eb42535ba7e50800000000000000
+      internalID: 6807953026578256570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_21
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 544
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dcc4f199e9d65be0800000000000000
+      internalID: -1488763029600023339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_22
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 544
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4959dcc70cef701b0800000000000000
+      internalID: -5690299501478308460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_23
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 544
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88d763d6aee5aee70800000000000000
+      internalID: 9145226354276859272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 272
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94f48ef68b8525a50800000000000000
+      internalID: 6508361960678510409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_25
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 272
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 482ed6876946e8b30800000000000000
+      internalID: 4291478092359000708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_26
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 272
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8af9a07c4803f8150800000000000000
+      internalID: 5876969385574965160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_27
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 272
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4756225acc0130c90800000000000000
+      internalID: -7204896507732793996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_28
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 272
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be643162af400e940800000000000000
+      internalID: 5323260231979058923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_29
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 272
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 142ffa95d823a5650800000000000000
+      internalID: 6222341417842242113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bf57ace390e74510800000000000000
+      internalID: 1533441124078149553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_31
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f0d6e05820953b70800000000000000
+      internalID: 8878160743261196536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_32
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c16c28f4733e7e0800000000000000
+      internalID: -1737484216598913950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_33
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3459e7342b8e9d670800000000000000
+      internalID: 8564132018755900739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_34
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 643a06cf49c4e5060800000000000000
+      internalID: 6944071878224945990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoppelgangerFixed_35
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 256
+        height: 272
+      alignment: 9
+      pivot: {x: 0.5, y: 0.113970585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b6c0f6bd1d0a5930800000000000000
+      internalID: 4132630029340296886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      DoppelgangerFixed_06: 8410356373115945773
+      DoppelgangerFixed_34: 6944071878224945990
+      DoppelgangerFixed_15: 1846420033121078206
+      DoppelgangerFixed_19: 7222093161153893090
+      DoppelgangerFixed_23: 9145226354276859272
+      DoppelgangerFixed_01: 8162402098459791701
+      DoppelgangerFixed_18: 980324611446664639
+      DoppelgangerFixed_03: 4759378040207402135
+      DoppelgangerFixed_24: 6508361960678510409
+      DoppelgangerFixed_22: -5690299501478308460
+      DoppelgangerFixed_32: -1737484216598913950
+      DoppelgangerFixed_09: -3011115900015277288
+      DoppelgangerFixed_12: 7336934730286152086
+      DoppelgangerFixed_07: 6045556692277357756
+      DoppelgangerFixed_21: -1488763029600023339
+      DoppelgangerFixed_10: -8628836096735950181
+      DoppelgangerFixed_13: 6285323678820813631
+      DoppelgangerFixed_28: 5323260231979058923
+      DoppelgangerFixed_29: 6222341417842242113
+      DoppelgangerFixed_11: 2568519180736416595
+      DoppelgangerFixed_26: 5876969385574965160
+      DoppelgangerFixed_27: -7204896507732793996
+      DoppelgangerFixed_00: 7314441772392762059
+      DoppelgangerFixed_35: 4132630029340296886
+      DoppelgangerFixed_05: -1472580061010342730
+      DoppelgangerFixed_20: 6807953026578256570
+      DoppelgangerFixed_04: 7388965162592794130
+      DoppelgangerFixed_30: 1533441124078149553
+      DoppelgangerFixed_33: 8564132018755900739
+      DoppelgangerFixed_14: 6680278028003762316
+      DoppelgangerFixed_02: 4992717813443869575
+      DoppelgangerFixed_25: 4291478092359000708
+      DoppelgangerFixed_16: -56420177211829613
+      DoppelgangerFixed_08: -8162562145815721063
+      DoppelgangerFixed_17: -5192480280370079847
+      DoppelgangerFixed_31: 8878160743261196536
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
