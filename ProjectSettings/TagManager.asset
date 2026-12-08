@@ -3,12 +3,13 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - Ground
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Ground
   - Water
   - UI
   - 
@@ -40,4 +41,22 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Background
+    uniqueID: 1547177377
+    locked: 0
+  - name: Ground
+    uniqueID: 1415907760
+    locked: 0
+  - name: Scenery
+    uniqueID: 1649878863
+    locked: 0
+  - name: Props
+    uniqueID: 1756199423
+    locked: 0
+  - name: Characters
+    uniqueID: 601073615
+    locked: 0
+  - name: Foreground
+    uniqueID: 1469676383
     locked: 0
