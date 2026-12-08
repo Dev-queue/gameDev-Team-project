@@ -10,6 +10,8 @@ namespace Levels.Level4
         private const string MirrorHall = SceneFolder + "EndlessHouse_MirrorHall.unity";
 
         public static AudioManager Instance;
+        public const float SharedMusicVolume = 0.35f;
+        public static bool SfxMuted => PlayerPrefs.GetInt("Distorted.SoundEffects", 1) == 0;
 
         public AudioSource musicSource;
         public AudioSource sfxSource;
@@ -38,6 +40,11 @@ namespace Levels.Level4
         private void Start()
         {
             if (Instance != this) return;
+            // Same as every other level: the shared music level (GamePlayHUD uses 0.35) and the
+            // game's Music / Sound Effects settings.
+            musicSource.volume = SharedMusicVolume;
+            musicSource.mute = PlayerPrefs.GetInt("Distorted.Music", 1) == 0;
+            sfxSource.mute = SfxMuted;
             SceneManager.sceneLoaded += OnSceneLoaded;
             OnSceneLoaded(SceneManager.GetActiveScene(), LoadSceneMode.Single);
         }
@@ -93,6 +100,7 @@ namespace Levels.Level4
                 statuePushSource.playOnAwake = false;
                 statuePushSource.loop = true;
                 statuePushSource.clip = statuePush;
+                statuePushSource.mute = SfxMuted;
             }
 
             if (!statuePushSource.isPlaying) statuePushSource.Play();

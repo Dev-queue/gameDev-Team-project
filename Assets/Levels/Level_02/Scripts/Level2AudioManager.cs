@@ -39,6 +39,9 @@ namespace Levels.Level2
 
         void Start()
         {
+            // follow the game's Music / Sound Effects settings (same keys as the shared HUD)
+            musicSource.mute = PlayerPrefs.GetInt("Distorted.Music", 1) == 0;
+            sfxSource.mute = PlayerPrefs.GetInt("Distorted.SoundEffects", 1) == 0;
             PlayMusic(dayMusic);
         }
 

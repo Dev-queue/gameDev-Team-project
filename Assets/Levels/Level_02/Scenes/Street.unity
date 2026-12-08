@@ -32946,7 +32946,7 @@ MonoBehaviour:
   messageText: {fileID: 65045495}
   completePanel: {fileID: 91406441}
   completeText: {fileID: 1099865501}
-  nextSceneName: 
+  nextSceneName: Level3Playground
   totalFragments: 6
   fragments: 0
   introMessage: 'Mira: Where am I...? This street feels familiar.   (Press X for
@@ -34196,8 +34196,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 30, y: -30}
-  m_SizeDelta: {x: 280, y: 114}
+  m_AnchoredPosition: {x: 22.723404, y: -13.819149}
+  m_SizeDelta: {x: 260.5532, y: 106.21277}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &2056911289
 MonoBehaviour:

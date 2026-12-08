@@ -123,7 +123,9 @@ namespace Distorted.LevelOne
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             
-            if (scene.name == "MainMenu")
+            // Level 1's music only belongs to Level 1's scenes: stop it when the game
+            // moves on to Level 2 (or back to the Main Menu).
+            if (scene.name == "MainMenu" || !scene.path.StartsWith("Assets/Levels/Level_01/"))
                 Destroy(gameObject);
         }
 

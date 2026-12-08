@@ -15,11 +15,20 @@ EditorBuildSettings:
     path: Assets/Levels/Level_01/Scenes/Level1_TheChase.unity
     guid: d2605d1839f2d0d4e9ca8eb68e0c65a0
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 2cda990e2423bbf4892e6590ba056729
+    path: Assets/Levels/Level_02/Scenes/Street.unity
+    guid: 142747a88c454374dafb7fc949fbb9de
   - enabled: 1
-    path: Assets/Shared/Scenes/SystemPreview.unity
-    guid: 53c8626ca3b50c94d8356047cd69a454
+    path: Assets/Levels/Level_03/Scenes/Level3Playground.unity
+    guid: e78bca82f7ba3274fa4064c9c7c22dba
+  - enabled: 1
+    path: Assets/Levels/Level_03/Scenes/Level3School.unity
+    guid: e7c6dc5a9464d4842a0fa34bab6fedbb
+  - enabled: 1
+    path: Assets/Levels/Level_04/Scenes/EndlessHouse_Part1.unity
+    guid: beda85a4c5679a3429c63d38ff1dfd01
+  - enabled: 1
+    path: Assets/Levels/Level_04/Scenes/EndlessHouse_MirrorHall.unity
+    guid: 73c7aec0af555f04dbd52aa5f9896cdf
   - enabled: 1
     path: Assets/Levels/Level_05/Scenes/Level05_Reception.unity
     guid: dd636678044454c47b5b659ddeef2c09
@@ -38,4 +47,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Levels/Level_06/Scenes/WhiteRoom.unity
     guid: a9a652830ccbf5d47ba05fd6d3c0d669
+  - enabled: 1
+    path: Assets/Scenes/SampleScene.unity
+    guid: 2cda990e2423bbf4892e6590ba056729
+  - enabled: 1
+    path: Assets/Shared/Scenes/SystemPreview.unity
+    guid: 53c8626ca3b50c94d8356047cd69a454
   m_configObjects: {}

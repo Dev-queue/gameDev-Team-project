@@ -60,6 +60,7 @@ namespace Levels.Level4
                 tickingSource.playOnAwake = false;
                 tickingSource.loop = true;
                 tickingSource.clip = clockTick;
+                tickingSource.mute = AudioManager.SfxMuted; // the game's Sound Effects setting
             }
 
             if (!tickingSource.isPlaying) tickingSource.Play();

@@ -7793,7 +7793,7 @@ MonoBehaviour:
   miraBody: {fileID: 1802589536}
   statusText: {fileID: 653953886}
   statusBackdrop: {fileID: 2056313006}
-  level6SceneName: 
+  level6SceneName: DistortedBedroom
   roomSpawn: {fileID: 785734413}
   corridorReturnSpawn: {fileID: 33418196}
   cameraFollow: {fileID: 1081757863}

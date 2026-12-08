@@ -11,6 +11,7 @@ namespace Levels.Level3
         public const string PlaygroundScene = "Assets/Levels/Level_03/Scenes/Level3Playground.unity";
         public const string SchoolScene = "Assets/Levels/Level_03/Scenes/Level3School.unity";
         public const string MainMenuScene = "Assets/Shared/Scenes/MainMenu.unity";
+        public const string Level4Scene = "Assets/Levels/Level_04/Scenes/EndlessHouse_Part1.unity";
 
         public static bool carried;
         public static bool hasHeartgun, hasWatch;
