@@ -1,5 +1,7 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Distorted.SystemUI;
 
 namespace Levels.Level6
 {
@@ -14,25 +16,37 @@ namespace Levels.Level6
         [SerializeField] private Sprite solvedTitle;
         [SerializeField] private CanvasGroup completePicture;
         [SerializeField] private Button continueButton;
+        [SerializeField] private GameplayUiAudio audioPlayer;
+        [SerializeField] private AudioClip solvedSound;
+        private AudioClip swapSound;
 
         private readonly int[] pieceOrder = { 3, 1, 0, 2 };
         private int selectedSlot = -1;
         private bool opened, solved, movementWasEnabled;
+        private bool puzzleClosed, leaving;
+        private SpriteRenderer accidentDoor;
 
         private void Awake()
         {
-            for (int i = 0; i < slots.Length; i++)
+            gameObject.AddComponent<BedroomCollectionHint>();
+            swapSound = Resources.Load<AudioClip>("Level6/PuzzleSwap");
+            accidentDoor = GameObject.Find("The_Accident_Closed")?.GetComponent<SpriteRenderer>();
+            SpriteRenderer corridorWall = GameObject.Find("Corridor_Wall")?.GetComponent<SpriteRenderer>();
+            SpriteRenderer corridorFloor = GameObject.Find("Corridor_Floor")?.GetComponent<SpriteRenderer>();
+            if (movement is BedroomPreviewMovement houseMovement && corridorWall != null && corridorFloor != null)
             {
-                int slot = i;
-                slots[i].image.sprite = correctPieces[pieceOrder[i]];
-                slots[i].onClick.AddListener(() => SelectSlot(slot));
+                float left = Mathf.Max(corridorWall.bounds.min.x, corridorFloor.bounds.min.x);
+                float right = Mathf.Min(corridorWall.bounds.max.x, corridorFloor.bounds.max.x);
+                houseMovement.SetCameraEdges(left, right);
             }
-            continueButton.onClick.AddListener(ClosePuzzle);
+            for (int i = 0; i < slots.Length; i++)
+                slots[i].image.sprite = correctPieces[pieceOrder[i]];
         }
 
         private void Update()
         {
-            if (!opened && Mathf.Abs(player.position.x - wallLamp.position.x) <= 0.8f)
+            if (!opened && !(movement is BedroomPreviewMovement preview && preview.IsHudOpen) &&
+                Mathf.Abs(player.position.x - wallLamp.position.x) <= 0.8f)
             {
                 opened = true;
                 overlay.SetActive(true);
@@ -43,15 +57,76 @@ namespace Levels.Level6
                 }
             }
             AdvanceReveal(Time.unscaledDeltaTime);
+
+            if (solved && puzzleClosed && !leaving && accidentDoor != null &&
+                Time.timeScale > 0f && !(movement is BedroomPreviewMovement controller && controller.IsHudOpen) &&
+                Mathf.Abs(player.position.x - accidentDoor.bounds.center.x) <= accidentDoor.bounds.extents.x + .15f)
+            {
+                leaving = true;
+                EnterStreet();
+            }
         }
 
-        private void SelectSlot(int slot)
+        private void EnterStreet()
+        {
+            string streetScene = AccidentStreetAudio.ScenePath;
+            bool inBuild = Application.CanStreamedLevelBeLoaded(streetScene);
+#if !UNITY_EDITOR
+            if (!inBuild)
+            {
+                Debug.LogError("Add AccidentStreet to Scenes In Build to enable the Street door.", this);
+                return;
+            }
+#endif
+            AudioSource music = BedroomExitPuzzle.FindBackgroundMusic(gameObject.scene);
+            AudioClip clip = music != null ? music.clip : null;
+            int sample = music != null ? music.timeSamples : 0;
+            float volume = music != null ? music.volume : 0f;
+            BedroomPreviewMovement mira = movement as BedroomPreviewMovement;
+            if (mira != null)
+                DontDestroyOnLoad(mira.gameObject);
+
+            void Arrive(Scene scene, LoadSceneMode mode)
+            {
+                if (scene.path != streetScene)
+                    return;
+
+                SceneManager.sceneLoaded -= Arrive;
+                if (mira != null)
+                    mira.EnterAccidentStreet(scene);
+                AccidentStreetAudio.GetOrCreate(scene).ResumeMusic(clip, sample, volume);
+            }
+
+            SceneManager.sceneLoaded += Arrive;
+            try
+            {
+                if (inBuild)
+                    SceneManager.LoadScene(streetScene);
+#if UNITY_EDITOR
+                else
+                    UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(
+                        streetScene, new LoadSceneParameters(LoadSceneMode.Single));
+#endif
+            }
+            catch
+            {
+                SceneManager.sceneLoaded -= Arrive;
+                if (mira != null)
+                    SceneManager.MoveGameObjectToScene(mira.gameObject, gameObject.scene);
+                leaving = false;
+                throw;
+            }
+        }
+
+        public void SelectSlot(int slot)
         {
             if (solved || !overlay.activeSelf)
                 return;
 
             if (selectedSlot == -1)
             {
+                if (audioPlayer != null)
+                    audioPlayer.PlayClick();
                 selectedSlot = slot;
                 selection.rectTransform.SetParent(slots[slot].transform, false);
                 selection.gameObject.SetActive(true);
@@ -62,13 +137,19 @@ namespace Levels.Level6
             selectedSlot = -1;
             selection.gameObject.SetActive(false);
             if (firstSlot == slot)
+            {
+                if (audioPlayer != null)
+                    audioPlayer.PlayClick();
                 return;
+            }
 
             int firstPiece = pieceOrder[firstSlot];
             pieceOrder[firstSlot] = pieceOrder[slot];
             pieceOrder[slot] = firstPiece;
             slots[firstSlot].image.sprite = correctPieces[pieceOrder[firstSlot]];
             slots[slot].image.sprite = correctPieces[pieceOrder[slot]];
+            if (audioPlayer != null)
+                audioPlayer.PlayEffect(swapSound);
 
             for (int i = 0; i < pieceOrder.Length; i++)
             {
@@ -77,6 +158,8 @@ namespace Levels.Level6
             }
 
             solved = true;
+            if (audioPlayer != null)
+                audioPlayer.PlayEffect(solvedSound);
             ShowSolvedTitle();
             instructions.SetActive(false);
             foreach (Button tile in slots)
@@ -114,9 +197,12 @@ namespace Levels.Level6
             continueButton.gameObject.SetActive(true);
         }
 
-        private void ClosePuzzle()
+        public void ClosePuzzle()
         {
+            if (audioPlayer != null)
+                audioPlayer.PlayClick();
             overlay.SetActive(false);
+            puzzleClosed = solved;
             if (movement != null)
                 movement.enabled = movementWasEnabled;
         }
