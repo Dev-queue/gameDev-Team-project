@@ -1,0 +1,915 @@
+fileFormatVersion: 2
+guid: 2b4eb52bfe83da1439f709c33ce6d723
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: The Patient Idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1494.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 914abd5ee296a1b4eb8cfa5c1a4b8317
+      internalID: -1491515460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_1
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 1494.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad976dcbcb02d3042ad6008acf7981c6
+      internalID: 424596248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_2
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1494.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d53213e9f653a954f83d2285a4bb11e1
+      internalID: 1106459479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_3
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 1494.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2e6931c176fbb24e8a3e3bc344a9d67
+      internalID: 356766621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_4
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 1494.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f5cfd3f741eaf44e88f9fdd4399d61f
+      internalID: 767917697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_5
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 1494.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4716e9fe3bc6e44d989467854c7110b
+      internalID: 1592990565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1196.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5758b57253d595548973dd41d34c9ac3
+      internalID: -1159129919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_7
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 1196.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3aa6c39c8af88af4783289991fadec17
+      internalID: 193346213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_8
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1196.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1ab6b8ea03edde42affc04b9ca3db01
+      internalID: -1795051080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_9
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 1196.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fef1b387d922ac14cbd6f23265baf637
+      internalID: 1690896260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_10
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 1196.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5539652e0d78df4282ebfd7313902fb
+      internalID: -1473360474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_11
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 1196.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afd15c801fa50344d8d9c0fe4ccae6a1
+      internalID: 1954439334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 898.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c257abb664bfbbc4d87ecc470bec22d2
+      internalID: -977624445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_13
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 898.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 582e16aca86bd89408f3ad39edfb9f30
+      internalID: 691221085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_14
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 898.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2351727d3b70c246aab2889dd206fb6
+      internalID: -1431788692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_15
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 898.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a8b3d39c24a4f44295052b140517e7d
+      internalID: 469489423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_16
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 898.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b55dde326ba9d844a016185a6f8ddd4
+      internalID: -1576828905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_17
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 898.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a8bbc567c7e44146b7d26065250b926
+      internalID: -1964474039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78a8c406fc2e3b141aab8a938f6ff17e
+      internalID: 668616601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_19
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 600.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a034680af7f34b41ba7ca44e8184abb
+      internalID: -87521743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_20
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 600.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c84700f9abde91f4e880e5deac80de20
+      internalID: 1041049770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_21
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 600.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 225d6dbca4ab1634a8ca36c2b33b7405
+      internalID: 508566601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_22
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 600.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93fca458b957e044797faebf719681d0
+      internalID: 528866858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_23
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 600.1666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6d6c0f9a99a84b41abc4918e23a33e9
+      internalID: 10707639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 302.16666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e85ce67e8504fc4e9c03dc81226f22e
+      internalID: 2026576718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_25
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 302.16666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 278f4ca3c8c9c2e488838cc3a95efd88
+      internalID: -553282348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_26
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 302.16666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0df7338f4e2858f4da74867fe3776cc8
+      internalID: -1176329973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_27
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 302.16666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 833fa6d8f25a1164ca3186734110fe38
+      internalID: 1458956271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_28
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 302.16666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9363a9990819b1448a6c27c58c4293f8
+      internalID: 1363593405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_29
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 302.16666
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e7bb3d148fd38e48b159ae22724f0b8
+      internalID: -789707462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4.1666565
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 387010e87c7189446822e8b0515996bc
+      internalID: 1620542395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_31
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 4.1666565
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e00de4bf719ee04d917b20c75403bec
+      internalID: -612333727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_32
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 4.1666565
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1adc2ffba425aac47a8b7c4f1d02a41a
+      internalID: 1741367101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_33
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 4.1666565
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4777de7c339a72468645228cfe3fe05
+      internalID: 270968397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_34
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 4.1666565
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 278ce81a1f36fa54994edd4ec1f2647f
+      internalID: -1775622734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: The Patient Idle_35
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 4.1666565
+        width: 146.16667
+        height: 298.83334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9107e40791526594c94f6ea130a66260
+      internalID: -253795597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      The Patient Idle_0: -1491515460
+      The Patient Idle_14: -1431788692
+      The Patient Idle_26: -1176329973
+      The Patient Idle_9: 1690896260
+      The Patient Idle_8: -1795051080
+      The Patient Idle_18: 668616601
+      The Patient Idle_1: 424596248
+      The Patient Idle_35: -253795597
+      The Patient Idle_21: 508566601
+      The Patient Idle_13: 691221085
+      The Patient Idle_20: 1041049770
+      The Patient Idle_6: -1159129919
+      The Patient Idle_12: -977624445
+      The Patient Idle_25: -553282348
+      The Patient Idle_2: 1106459479
+      The Patient Idle_7: 193346213
+      The Patient Idle_10: -1473360474
+      The Patient Idle_33: 270968397
+      The Patient Idle_11: 1954439334
+      The Patient Idle_23: 10707639
+      The Patient Idle_29: -789707462
+      The Patient Idle_15: 469489423
+      The Patient Idle_17: -1964474039
+      The Patient Idle_27: 1458956271
+      The Patient Idle_22: 528866858
+      The Patient Idle_30: 1620542395
+      The Patient Idle_34: -1775622734
+      The Patient Idle_5: 1592990565
+      The Patient Idle_24: 2026576718
+      The Patient Idle_3: 356766621
+      The Patient Idle_4: 767917697
+      The Patient Idle_19: -87521743
+      The Patient Idle_16: -1576828905
+      The Patient Idle_28: 1363593405
+      The Patient Idle_32: 1741367101
+      The Patient Idle_31: -612333727
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

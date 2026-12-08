@@ -21,6 +21,12 @@ EditorBuildSettings:
     path: Assets/Shared/Scenes/SystemPreview.unity
     guid: 53c8626ca3b50c94d8356047cd69a454
   - enabled: 1
+    path: Assets/Levels/Level_05/Scenes/Level05_Reception.unity
+    guid: dd636678044454c47b5b659ddeef2c09
+  - enabled: 1
+    path: Assets/Levels/Level_05/Scenes/Level05_Ward.unity
+    guid: 3bcb7eb7111acff419efacb3aeefbe3a
+  - enabled: 1
     path: Assets/Levels/Level_06/Scenes/DistortedBedroom.unity
     guid: f975ba355c01e194fab91cad847f9b3f
   - enabled: 1
